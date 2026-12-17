@@ -289,9 +289,10 @@ function catNotes(f){
  return n.length?`<div class="cat">${n.map(x=>{const s=t(x);return s[0]==='!'?`<div class="no">${s.slice(1)}</div>`:`<div>${s}</div>`}).join('')}</div>`:'';
 }
 const qv=v=>{const n=(v.match(/\d/g)||[]).map(Number);return -n.reduce((a,b)=>a+b,0)/(n.length||1)};
+const pri=r=>r[1]==='Fall'?0:r[1].startsWith('Downgrade')?1:2;
 function qoeBlock(k){
  const d=Q.find(x=>x[0]===k)[2];
- const all=[...d.must.map(r=>[r,1]),...d.vary.map(r=>[r,0])].sort((a,b)=>qv(L()?a[0][3]:a[0][2])-qv(L()?b[0][3]:b[0][2])||b[1]-a[1]);
+ const all=[...d.must.map(r=>[r,1]),...d.vary.map(r=>[r,0])].sort((a,b)=>pri(a[0])-pri(b[0])||qv(L()?a[0][3]:a[0][2])-qv(L()?b[0][3]:b[0][2])||b[1]-a[1]);
  const ng=QN[k]||[];
  return `<section class="qb"><h4>QOE <span class="lg"><i class="m"></i>${t(UI.must)} <i class="v"></i>${t(UI.vary)}</span></h4>
  <div class="ql">${all.map(([r,m])=>{const v=L()?r[3]:r[2];return `<div class="q${m?' qm':''}"><span>${L()?r[1]:r[0]}</span><em>${v}</em></div>`}).join('')}</div>
