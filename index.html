@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,7 +26,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .lang button{width:48px;height:36px;padding:0;border-radius:8px;border:2px solid transparent;background:none;cursor:pointer;overflow:hidden;opacity:.5}
 .lang button[aria-pressed=true]{border-color:var(--acc);opacity:1}
 .lang svg{width:100%;height:100%;display:block}
-.sel{padding:12px 16px 4px;display:grid;gap:8px;max-width:1240px;margin:0 auto}
+.sel{padding:10px 16px 2px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.75fr) minmax(0,1.2fr) minmax(0,.9fr);gap:6px;max-width:1240px;margin:0 auto}
+.sel select{width:100%;min-height:44px;padding:0 22px 0 9px;border-radius:10px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2314b8a6'/%3E%3C/svg%3E") no-repeat right 8px center;color:var(--ink);font:600 16px Barlow,sans-serif;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+.sel select:disabled{opacity:.4}
+.sel select:focus-visible{outline:3px solid var(--amb)}
 .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .row::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);background:none;color:var(--ink);font:500 16px Barlow,sans-serif;cursor:pointer}
@@ -34,9 +37,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .chip:disabled{opacity:.35;cursor:default}
 button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
 main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:6px 0}
-.top h2{font-size:32px}
-.time{font:700 34px "Barlow Condensed",sans-serif;color:var(--amb);display:flex;align-items:baseline;gap:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
+.top h2{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{flex:none;font:700 32px "Barlow Condensed",sans-serif;color:var(--amb);display:flex;align-items:baseline;gap:6px}
 .time small{font-size:18px;color:var(--mute)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .fam{background:var(--card);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
@@ -53,8 +56,8 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .src{font-size:13px;color:var(--mute);margin:0}
 .soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
 .soon h2{color:var(--ink);margin-bottom:8px}
-nav.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:6}
-nav.bar button{min-height:50px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+nav.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));gap:6px;background:var(--bg);border-top:1px solid var(--line);z-index:6}
+nav.bar button{min-height:42px;padding:0 4px;border-radius:10px;border:0;background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet{position:fixed;inset:0;z-index:10;display:none;background:rgb(0 0 0/.55)}
 .sheet.on{display:flex;align-items:flex-end;justify-content:center}
 .panel{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px 32px}
@@ -89,7 +92,7 @@ nav.bar button{min-height:50px;border-radius:12px;border:0;background:var(--card
   <button id="len" aria-label="English"><svg viewBox="0 0 60 30"><clipPath id="t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
  </div>
 </header>
-<div class="sel"><div class="row" id="spec"></div><div class="row" id="lvl"></div><div class="row" id="cat"></div><div class="row" id="prog"></div></div>
+<div class="sel"><select id="spec" aria-label="Discipline"></select><select id="lvl" aria-label="Level"></select><select id="cat" aria-label="Category"></select><select id="prog" aria-label="Program"></select></div>
 <main id="main"></main>
 <nav class="bar"><button id="bGen"></button><button id="bComp"></button><button id="bPen"></button></nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
@@ -97,8 +100,8 @@ nav.bar button{min-height:50px;border-radius:12px;border:0;background:var(--card
 {
 /* ===== DATA (bilingue : [fr, en]) ===== */
 const CATS=[['tots',['Poussin','Tots']],['mini',['Mini','Mini']],['espoir',['Espoir','Espoir']],['cadet',['Cadet','Cadet']],['youth',['Jeunesse','Youth']],['junior',['Junior','Junior']],['senior',['Senior','Senior']]];
-const SPECS=[['Free Skating','Free Skating'],['Couple artistique','Pairs'],['Inline','Inline'],['Solo Dance','Solo Dance'],['Danse couple','Couple Dance'],['Groupes','Groups'],['Roue / Régional','Wheel / Regional']];
-const LVLS=[['Elite/N1','Elite/N1'],['N2','N2'],['N3','N3'],['Régional','Regional']];
+const SPECS=[['Free','Free'],['Couple','Pairs'],['Inline','Inline'],['Solo Dance','Solo Dance'],['Danse couple','Couple Dance'],['Groupes','Groups'],['Roue / Régional','Wheel / Regional']];
+const LVLS=[['N1','N1'],['N2','N2'],['N3','N3'],['Rég.','Reg.']];
 /* une ligne de programme : [fr,en] ; préfixe ! = interdit */
 const SAME_SP=['Même saut une seule fois, sauf <b>1 saut au choix 2 fois</b> (dont 1 en combo)','The same jump only once, except <b>one jump of choice twice</b> (one must be in combo)'];
 const SP_JS={time:['2:45','±5 s'],page:'p. 7',fam:{
@@ -183,7 +186,7 @@ const PEN={ref:[R('Genou au sol > 1 fois ou > 5 s','Kneeling > once or > 5 s','1
 const GEN=[['Éléments en trop : étoilés (0), <b>sans pénalité</b>.','Elements in excess: starred (0), <b>not penalized</b>.'],['Toute tentative occupe une case.','All attempts occupy a box.'],['Genou ou corps au sol : 1 fois, 5 s max.','Kneeling or lying: once, max 5 s.'],['Même position de pirouette : 2 fois max.','Same spin position: max twice.'],['Feuille de contenu : heure du footwork et Lutz obligatoires.','Content sheet: footwork start time and Lutz mandatory.'],['En cas de doute : au bénéfice du patineur.','In case of doubt: in favour of the skater.'],['Échauffement : durée + 2 min ; 6 patineurs max (Cadet+), 8 sinon.','Warm-up: program time + 2 min; max 6 skaters (Cadet+), 8 otherwise.']];
 const COMP=[R('Skating Skills','Skating Skills','0,25–10','0.25–10'),R('Transitions','Transitions','0,25–10','0.25–10'),R('Performance','Performance','0,25–10','0.25–10'),R('Choreography','Choreography','0,25–10','0.25–10')];
 /* ===== LOGIQUE ===== */
-const UI={sp:['Programme court','Short program'],lp:['Programme long','Long program'],judge:['Juge · QOE','Judge · QOE'],panel:['Panel · appel','Panel · calls'],gen:['Général','General'],comp:['Composantes','Components'],pen:['Pénalités','Penalties'],
+const UI={sps:['Court','Short'],lps:['Long','Long'],sp:['Programme court','Short program'],lp:['Programme long','Long program'],judge:['Juge · QOE','Judge · QOE'],panel:['Panel · appel','Panel · calls'],gen:['Général','General'],comp:['Composantes','Components'],pen:['Pénalités','Penalties'],
  fam:{jumps:['Sauts','Jumps'],spins:['Pirouettes','Spins'],steps:['Footwork / Choreo','Footwork / Choreo']},no:['INTERDIT','NOT ALLOWED'],
  scale:['Échelle positive','Positive scale'],must:['QOE imposé','Mandatory QOE'],vary:['QOE à moduler','Variable QOE'],bul:['Bullets positifs','Positive bullets'],know:['Bon à savoir','Good to know'],
  soon:['Pas encore disponible','Not available yet'],soonT:['Seul Free Skating Elite/N1 est rempli pour l\'instant.','Only Free Skating Elite/N1 is filled in for now.'],
@@ -192,9 +195,9 @@ const UI={sp:['Programme court','Short program'],lp:['Programme long','Long prog
  compN:['Note de 0,25 à 10 par pas de 0,25. Au 1er patineur, chaque juge s\'aligne à 0,50 max de la moyenne. Grille détaillée : Artistic Impression Manual (à fournir).','Scored 0.25 to 10 in 0.25 steps. After the first skater, judges adjust within 0.50 of the average. Full criteria: Artistic Impression Manual (to be provided).']};
 const BIG=['cadet','youth','junior','senior'];
 const $=i=>document.getElementById(i);
-let st={spec:0,lvl:0,cat:'espoir',prog:'lp',lang:'fr'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('rglo')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('rglo',JSON.stringify(st))}catch(e){}};
+let st={spec:0,lvl:0,cat:'espoir',prog:'lp',lang:'en'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('rglo2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rglo2',JSON.stringify(st))}catch(e){}};
 const L=()=>st.lang==='en'?1:0;
 const t=x=>Array.isArray(x)?x[L()]:x;
 const chip=(k,v,l,on,dis)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${l}</button>`;
@@ -231,12 +234,13 @@ function render(){
  $('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
  $('bGen').textContent=t(UI.gen);$('bComp').textContent=t(UI.comp);$('bPen').textContent=t(UI.pen);
  const ok=st.spec===0&&st.lvl===0;
- $('spec').innerHTML=SPECS.map((s,i)=>chip('spec',i,t(s),st.spec===i)).join('');
- $('lvl').innerHTML=LVLS.map((s,i)=>chip('lvl',i,t(s),st.lvl===i)).join('');
- $('cat').innerHTML=ok?CATS.map(([k,l])=>chip('cat',k,t(l),st.cat===k)).join(''):'';
+ const opt=(v,l,on,dis)=>`<option value="${v}" ${on?'selected':''} ${dis?'disabled':''}>${l}</option>`;
+ $('spec').innerHTML=SPECS.map((s,i)=>opt(i,t(s),st.spec===i)).join('');
+ $('lvl').innerHTML=LVLS.map((s,i)=>opt(i,t(s),st.lvl===i)).join('');
+ $('cat').innerHTML=CATS.map(([k,l])=>opt(k,t(l),st.cat===k)).join('');$('cat').disabled=!ok;
  const c=D[st.cat]||{};
  if(ok&&!c[st.prog])st.prog=c.lp?'lp':'sp';
- $('prog').innerHTML=ok?['sp','lp'].map(k=>chip('prog',k,t(UI[k]),st.prog===k,!c[k])).join(''):'';
+ $('prog').innerHTML=['sp','lp'].map(k=>opt(k,t(UI[k+'s']),st.prog===k,!c[k])).join('');$('prog').disabled=!ok;
  save();
  if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
  const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
@@ -271,6 +275,7 @@ document.addEventListener('click',e=>{
  if(b.id==='bGen')return gen();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('change',e=>{const k=e.target.id;if(!['spec','lvl','cat','prog'].includes(k))return;st[k]=k==='spec'||k==='lvl'?+e.target.value:e.target.value;render()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!window.__r){window.__r=1;location.reload()}});
