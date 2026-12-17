@@ -53,6 +53,24 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .btns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .open{min-height:48px;border-radius:12px;border:0;background:var(--card2);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
 .open.j{background:var(--acc);color:var(--acc-ink)}
+.col{display:grid;gap:10px;align-content:start}
+.fam .open{margin-top:4px}
+.qb{background:var(--card);border-radius:16px;padding:12px 14px 14px}
+.qb h4{font:700 21px "Barlow Condensed",sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.lg{font:500 13px Barlow,sans-serif;color:var(--mute);display:flex;align-items:center;gap:5px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px}.lg i.v{margin-left:6px}
+.lg i.m,.q.qm em{background:var(--no);color:#2b0707}
+.lg i.v,.q em{background:#3a2f12;color:var(--amb)}
+.ql{display:grid}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+.q:first-child{border-top:0}
+.q.qm span{font-weight:600}
+.q em{flex:none;font:700 18px "Barlow Condensed",sans-serif;font-style:normal;border-radius:7px;padding:1px 9px;min-width:52px;text-align:center}
+.qb details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.qb summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px;display:flex;align-items:center}
+.qb .sc{font-size:15px;color:var(--mute);margin:6px 0}
+.qb .sc b{color:var(--acc)}
+.qb .blist{background:none}.qb .blist li{padding:7px 0}
 .src{font-size:13px;color:var(--mute);margin:0}
 .soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
 .soon h2{color:var(--ink);margin-bottom:8px}
@@ -229,6 +247,17 @@ function catNotes(f){
  }
  return n.length?`<div class="cat">${n.map(x=>{const s=t(x);return s[0]==='!'?`<div class="no">${s.slice(1)}</div>`:`<div>${s}</div>`}).join('')}</div>`:'';
 }
+const qv=v=>{const n=(v.match(/\d/g)||[]).map(Number);return -n.reduce((a,b)=>a+b,0)/(n.length||1)};
+function qoeBlock(k){
+ const d=Q.find(x=>x[0]===k)[2];
+ const extra=k==='jumps'?['axel','lutz','combo'].flatMap(x=>Q.find(y=>y[0]===x)[2].notes):[];
+ const all=[...d.must.map(r=>[r,1]),...d.vary.map(r=>[r,0])].sort((a,b)=>qv(L()?a[0][3]:a[0][2])-qv(L()?b[0][3]:b[0][2])||b[1]-a[1]);
+ const notes=[...d.notes,...extra];
+ return `<section class="qb"><h4>QOE <span class="lg"><i class="m"></i>${t(UI.must)} <i class="v"></i>${t(UI.vary)}</span></h4>
+ <div class="ql">${all.map(([r,m])=>{const v=L()?r[3]:r[2];return `<div class="q${m?' qm':''}"><span>${L()?r[1]:r[0]}</span><em>${v}</em></div>`}).join('')}</div>
+ <details><summary>${t(UI.bul)} · +1 / +2 / +3</summary><p class="sc">${QSC.map(r=>`<b>${r[2]}</b> ${L()?r[1]:r[0]}`).join(' · ')}</p>${blist(d.pos)}</details>
+ ${notes.length?`<details><summary>${t(UI.know)}</summary>${blist(notes)}</details>`:''}</section>`;
+}
 function render(){
  document.documentElement.lang=st.lang;
  $('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
@@ -245,7 +274,7 @@ function render(){
  if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
  const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
  $('main').innerHTML=`<div class="top"><h2>${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
- <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><div class="btns"><button class="open j" data-q="${k}">${t(UI.judge)}</button><button class="open" data-t="${k}">${t(UI.panel)}</button></div></section>`}).join('')}</div>
+ <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${qoeBlock(k)}</div>`}).join('')}</div>
  <p class="src">${t(UI.src)}, ${p.page}</p>`;
 }
 let cur=null;
