@@ -94,6 +94,14 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .mode{width:40px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .qb summary{color:var(--b3t);background:var(--b3);border-radius:8px;padding:4px 10px}
 .qb .sc b,.qb h5{color:var(--b3t)}
+.jump{display:none}
+.totop{position:fixed;left:16px;bottom:76px;z-index:7;width:52px;height:52px;border-radius:26px;border:0;background:var(--acc);color:var(--acc-ink);font:700 24px Barlow,sans-serif;box-shadow:0 4px 14px rgb(0 0 0/.35);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+@media(max-width:899px){
+ .jump{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin:-4px 0 -6px}
+ .jump button{min-height:40px;border-radius:10px;border:0;font:600 15px Barlow,sans-serif;cursor:pointer;background:var(--b1);color:var(--b1t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .col{scroll-margin-top:64px}
+}
 .src{font-size:13px;color:var(--mute);margin:0}
 .soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
 .soon h2{color:var(--ink);margin-bottom:8px}
@@ -135,6 +143,7 @@ nav.bar button{min-height:42px;padding:0 4px;border-radius:10px;border:0;backgro
 </header>
 <div class="sel"><select id="spec" aria-label="Discipline"></select><select id="lvl" aria-label="Level"></select><select id="cat" aria-label="Category"></select><select id="prog" aria-label="Program"></select></div>
 <main id="main"></main>
+<button id="totop" class="totop" aria-label="Top">↑</button>
 <nav class="bar"><button id="bGen"></button><button id="bComp"></button><button id="bPen"></button></nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <script>
@@ -355,7 +364,8 @@ function render(){
  if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
  const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
  $('main').innerHTML=`<div class="top"><h2>${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
- <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${allowBlock(f)}${qoeBlock(k)}</div>`}).join('')}</div>
+ <nav class="jump">${Object.keys(UI.fam).map(f=>`<button data-go="c-${f}">${t(UI.fam[f]).split(" /")[0]}</button>`).join('')}</nav>
+ <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col" id="c-${f}"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${allowBlock(f)}${qoeBlock(k)}</div>`}).join('')}</div>
  <p class="src">${t(UI.src)}, ${p.page}</p>`;
 }
 let cur=null;
@@ -376,6 +386,8 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-s]');if(a){e.preventDefault();const el=$('s'+a.dataset.s);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='close')return close();
+ if(b.dataset.go){const el=$(b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.id==='totop'){scrollTo({top:0,behavior:'smooth'});return}
  if(b.id==='mode'){st.theme=document.documentElement.dataset.mode==='dark'?'light':'dark';save();applyMode();return}
  if(b.id==='lsw'){st.lang=L()?'fr':'en';render();reopen();return}
  if(b.id==='lfr'||b.id==='len'){st.lang=b.id==='len'?'en':'fr';render();reopen();return}
@@ -387,6 +399,7 @@ document.addEventListener('click',e=>{
  if(b.id==='bGen')return gen();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('scroll',()=>$('totop').classList.toggle('on',scrollY>300),{passive:true});
 document.addEventListener('change',e=>{const k=e.target.id;if(!['spec','lvl','cat','prog'].includes(k))return;st[k]=k==='spec'||k==='lvl'?+e.target.value:e.target.value;render()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
