@@ -5,274 +5,274 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<meta name="theme-color" content="#101318">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Règlo</title>
-<meta name="claude:search" content="Règlo, aide-mémoire de juge de patinage artistique sur roulettes pour téléphone et tablette. On choisit une spécialité, un niveau, une catégorie et un programme, et l'écran affiche le contenu technique du programme avec des boutons qui ouvrent les critères QOE et les pénalités. Fiche de référence rapide de type règlement de poche, saison 2027.">
+<title>R-glo</title>
+<meta name="claude:search" content="R-glo, aide-mémoire de juge de patinage artistique sur roulettes pour téléphone et tablette, en français ou en anglais. On choisit une spécialité, un niveau, une catégorie et un programme ; l'écran affiche le contenu du programme, avec des boutons qui ouvrent les QOE, les règles d'appel du panel technique et les pénalités. Règlement de poche, thème sombre, logo en forme de roue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme]{color-scheme:dark;--bg:#101318;--card:#1a1f27;--ink:#eef0f3;--mute:#a3acb8;--line:#2b323d;--acc:#ff5a7e;--acc2:#3d8bdb;--good:#4cd69a;--bad:#ff7b70}
+:root,:root[data-theme]{color-scheme:dark;--bg:#0f172a;--card:#1e293b;--card2:#273449;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--acc:#14b8a6;--acc-ink:#042f2e;--amb:#fbbf24;--no:#f87171}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
-header{background:#c81e4a;color:#fff;padding:14px 16px 12px}
-header h1{font-size:34px}
-header p{margin:2px 0 0;font-size:14px;opacity:.9}
-.sel{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:grid;gap:8px}
-.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+b{font-weight:600;color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{height:46px;width:auto}
+.lang{display:flex;gap:6px}
+.lang button{width:48px;height:36px;padding:0;border-radius:8px;border:2px solid transparent;background:none;cursor:pointer;overflow:hidden;opacity:.5}
+.lang button[aria-pressed=true]{border-color:var(--acc);opacity:1}
+.lang svg{width:100%;height:100%;display:block}
+.sel{padding:12px 16px 4px;display:grid;gap:8px;max-width:1240px;margin:0 auto}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .row::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip:disabled{opacity:.4;cursor:default}
-.chip:focus-visible,button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-main{max-width:1240px;margin:0 auto;padding:14px 16px 90px;display:grid;gap:14px}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-.top h2{font-size:34px}
-.time{font:700 30px "Barlow Condensed",sans-serif;color:#fff;background:#c81e4a;border-radius:10px;padding:2px 12px}
+.chip{flex:none;min-height:42px;padding:0 15px;border-radius:21px;border:1px solid var(--line);background:none;color:var(--ink);font:500 16px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.chip:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:6px 0}
+.top h2{font-size:32px}
+.time{font:700 34px "Barlow Condensed",sans-serif;color:var(--amb);display:flex;align-items:baseline;gap:6px}
+.time small{font-size:18px;color:var(--mute)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
-.fam{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
-.fam h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.fam ul{margin:0;padding-left:18px}
-.fam li{margin:3px 0}
-.fam li b{color:var(--acc)}
-.no{color:var(--bad);font-weight:600}
+.fam{background:var(--card);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.fam h3{font-size:24px;color:var(--acc)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.items li{padding-left:14px;position:relative}
+.items li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:3px;background:var(--mute)}
+.items li.no{color:var(--no);font-weight:600}
+.items li.no::before{display:none}
+.tag{display:inline-block;font:700 12px Barlow;letter-spacing:.02em;background:var(--no);color:#2b0707;border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .btns{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.open{min-height:46px;border-radius:10px;border:0;background:var(--acc2);color:#fff;font:600 16px Barlow,sans-serif;cursor:pointer}
-.open.tp{background:#2a3442;border:1px solid #3d4a5c}
-.cat{background:#2a1820;border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin:6px 0 12px;font-size:15px}
-.gen{font-size:15px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.gen ul{margin:4px 0 0;padding-left:18px}
-.src{font-size:13px;color:var(--mute)}
-.soon{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--mute)}
+.open{min-height:48px;border-radius:12px;border:0;background:var(--card2);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+.open.j{background:var(--acc);color:var(--acc-ink)}
+.src{font-size:13px;color:var(--mute);margin:0}
+.soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+.soon h2{color:var(--ink);margin-bottom:8px}
 nav.bar{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);z-index:6}
-nav.bar button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
-nav.bar button.pen{background:var(--bad);color:#fff;border-color:var(--bad)}
-.sheet{position:fixed;inset:0;z-index:10;display:none;background:rgb(0 0 0/.45)}
+nav.bar button{min-height:50px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:10;display:none;background:rgb(0 0 0/.55)}
 .sheet.on{display:flex;align-items:flex-end;justify-content:center}
-.panel{background:var(--bg);width:100%;max-width:820px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:0 16px 28px}
-.ph{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.panel{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:0 16px 32px}
+.ph{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
 .ph h2{font-size:28px}
-.x{min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}
-.sec{margin:14px 0}
-.sec h3{font-size:20px;margin-bottom:6px}
-.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.scale div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:14px}
-.scale b{display:block;font:700 24px "Barlow Condensed",sans-serif;color:var(--good)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.v{white-space:nowrap;font-weight:700;color:var(--bad);text-align:right}
-ul.pos li::marker{color:var(--good)}
-.note{background:var(--card);border-left:4px solid var(--acc2);padding:8px 12px;border-radius:6px;font-size:15px;margin:6px 0}
-@media(max-width:600px){.top h2{font-size:28px}table{font-size:14px}}
-@media(prefers-reduced-motion:no-preference){.panel{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+.x{width:46px;height:46px;border-radius:23px;border:0;background:var(--card);color:var(--ink);font-size:24px;cursor:pointer}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:6px;position:sticky;top:70px;background:var(--bg);padding-bottom:8px;z-index:1}
+.sec{margin:18px 0 0}
+.sec h3{font-size:21px;margin-bottom:8px;color:var(--acc)}
+.rows{background:var(--card);border-radius:14px;overflow:hidden}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}
+.r span{flex:1}
+.r em{font:700 19px "Barlow Condensed",sans-serif;font-style:normal;white-space:nowrap;color:var(--ink);background:var(--card2);border-radius:8px;padding:2px 10px}
+.r em.neg{color:#fecaca;background:#3b1d22}
+.r em.pos{color:var(--acc-ink);background:var(--acc)}
+.blist{list-style:none;margin:0;padding:0;background:var(--card);border-radius:14px}
+.blist li{padding:11px 14px;border-top:1px solid var(--line)}
+.blist li:first-child{border-top:0}
+.cat{background:#13302d;border-radius:14px;padding:10px 14px;margin-top:6px}
+.cat div{padding:4px 0}
+.cat .no{color:var(--no);font-weight:600}
+.note{color:var(--mute);font-size:15px;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.panel{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px)}}}
 </style>
 </head>
 <body>
-<header><h1>Règlo</h1><p>Aide au jugement roller artistique 2027 · Free Skating Elite/N1, les autres spécialités arrivent.</p></header>
-<div class="sel">
- <div class="row" id="spec"></div>
- <div class="row" id="lvl"></div>
- <div class="row" id="cat"></div>
- <div class="row" id="prog"></div>
-</div>
+<header>
+ <div class="brand" aria-label="R-glo"><svg viewBox="0 0 150 80" role="img" aria-label="R-glo"><text x="0" y="62" font-family="Barlow Condensed" font-weight="700" font-size="70" fill="#f8fafc">R<tspan fill="#14b8a6">-</tspan>gl</text><circle cx="126" cy="44" r="17" fill="none" stroke="#14b8a6" stroke-width="6.5"/><circle cx="126" cy="44" r="4.8" fill="#fbbf24"/></svg></div>
+ <div class="lang">
+  <button id="lfr" aria-label="Français"><svg viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></button>
+  <button id="len" aria-label="English"><svg viewBox="0 0 60 30"><clipPath id="t"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></button>
+ </div>
+</header>
+<div class="sel"><div class="row" id="spec"></div><div class="row" id="lvl"></div><div class="row" id="cat"></div><div class="row" id="prog"></div></div>
 <main id="main"></main>
-<nav class="bar"><button id="bGen">Général</button><button id="bComp">Composantes</button><button id="bPen" class="pen">Pénalités</button></nav>
+<nav class="bar"><button id="bGen"></button><button id="bComp"></button><button id="bPen"></button></nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <script>
 {
-const SPECS=['Free Skating','Couple artistique','Inline','Solo Dance','Danse couple','Groupes','Roue / Régional'];
-const LVLS=['Elite/N1','N2','N3','Régional'];
-const CATS=[['tots','Poussin (Tots)'],['mini','Mini'],['espoir','Espoir'],['cadet','Cadet'],['youth','Jeunesse (Youth)'],['junior','Junior'],['senior','Senior']];
-const SRC='Free 2027, World Skate';
-const SP_JUMP_ALL='Même saut une seule fois, sauf <b>1 saut au choix présenté 2 fois</b> (dont 1 en combo).';
-const SP_JS={time:['2:45','±5 s'],fam:{
- jumps:['<b>Axel</b> simple, double ou triple','<b>Combo</b> de 2 à 3 sauts, sauts de liaison compris (non comptés dans la valeur)','<b>2 triples maximum</b> dans la combo','<b>Saut solo</b> simple, double, triple… (pas un Axel)',SP_JUMP_ALL],
- spins:['<b>1 pirouette solo</b> (une position)','<b>1 pirouette combinée</b>, 4 positions maximum','<b>Une des deux doit être assise (sit)</b>'],
- steps:['<b>1 footwork</b>, 40 s maximum (niveau 4 possible)']},page:'p. 7'};
+/* ===== DATA (bilingue : [fr, en]) ===== */
+const CATS=[['tots',['Poussin','Tots']],['mini',['Mini','Mini']],['espoir',['Espoir','Espoir']],['cadet',['Cadet','Cadet']],['youth',['Jeunesse','Youth']],['junior',['Junior','Junior']],['senior',['Senior','Senior']]];
+const SPECS=[['Free Skating','Free Skating'],['Couple artistique','Pairs'],['Inline','Inline'],['Solo Dance','Solo Dance'],['Danse couple','Couple Dance'],['Groupes','Groups'],['Roue / Régional','Wheel / Regional']];
+const LVLS=[['Elite/N1','Elite/N1'],['N2','N2'],['N3','N3'],['Régional','Regional']];
+/* une ligne de programme : [fr,en] ; préfixe ! = interdit */
+const SAME_SP=['Même saut une seule fois, sauf <b>1 saut au choix 2 fois</b> (dont 1 en combo)','The same jump only once, except <b>one jump of choice twice</b> (one must be in combo)'];
+const SP_JS={time:['2:45','±5 s'],page:'p. 7',fam:{
+ jumps:[['<b>Axel</b> simple, double ou triple','<b>Axel</b> – single, double or triple'],['<b>Combo</b> de 2 à 3 sauts, liaisons comprises','<b>Combination</b> of 2 to 3 jumps including connecting jumps'],['<b>2 triples max</b> dans la combo','<b>No more than 2 triples</b> in the combo'],['<b>Saut solo</b> (pas un Axel)','<b>Solo jump</b> (cannot be an Axel)'],SAME_SP],
+ spins:[['<b>1 pirouette solo</b>','<b>1 one-position spin</b>'],['<b>1 combinée</b>, 4 positions max','<b>1 combination spin</b>, max 4 positions'],['Une des deux doit être <b>assise (sit)</b>','One of the spins must be a <b>sit spin</b>']],
+ steps:[['<b>1 footwork</b>, 40 s max','<b>1 footwork sequence</b>, max 40 s']]}};
+const NOBROKEN=['!Broken','!Broken'];
 const D={
- tots:{lp:{time:['2:30','±10 s'],fam:{
-  jumps:['<b>12 sauts maximum</b> d\'une rotation, Waltz jump compris','<b>2 combos maximum</b> de 4 sauts maximum','Au moins <b>1 toe loop simple et 1 salchow simple</b> (solo ou en combo)','Même saut <b>3 fois maximum</b>'],
-  spins:['<b>2 pirouettes obligatoires</b>, toutes deux différentes','Dont <b>1 combinée</b>, 4 positions maximum','<span class="no">Uniquement positions debout (upright) et assises (sit)</span>','<span class="no">Biellmann interdit</span>'],
-  steps:['<b>1 footwork</b>, niveau 1 maximum, 30 s maximum','Niveau 1 = les 4 confirmés : trois intérieur, trois extérieur, mohawk ouvert, traveling']},page:'p. 9-10'}},
- mini:{lp:{time:['2:45','±10 s'],fam:{
-  jumps:['<b>12 sauts maximum</b> d\'une rotation ; Axel, double toe loop et double salchow autorisés','<b>2 combos maximum</b>, 5 sauts maximum par combo','<b>Axel obligatoire</b> (peut être en combo)','Axel et doubles <b>2 fois maximum</b>, dont 1 en combo','Même saut d\'une rotation <b>3 fois maximum</b>','Au moins <b>1 toe loop</b> (simple ou double)'],
-  spins:['<b>2 pirouettes obligatoires</b>, différentes','<b>1 combinée avec une assise (sit)</b>, 4 positions maximum','<span class="no">Broken ankle, heel et inverted interdits</span>'],
-  steps:['<b>1 footwork</b>, niveau 2 maximum, 30 s maximum']},page:'p. 9'}},
- espoir:{sp:{time:['2:00','±5 s'],fam:{
-  jumps:['<b>Axel simple</b>','<b>Combo</b> de 2 à 3 sauts, liaisons comprises','<span class="no">Double Axel et triples interdits</span>','<b>Saut solo</b> simple ou double (pas un Axel)',SP_JUMP_ALL],
-  spins:['<b>1 combinée de 2 positions maximum : assise (sit) + allongée (camel)</b>','<b>1 solo obligatoirement camel</b>, différente de la camel de la combinée','<span class="no">Broken interdit</span>'],
-  steps:['<b>1 footwork</b>, niveau 3 maximum, 30 s maximum']},page:'p. 8'},
-  lp:{time:['3:15','±10 s'],fam:{
-  jumps:['<b>8 sauts maximum</b> hors sauts de liaison','<span class="no">Double Axel et triples interdits</span>','<b>2 combos maximum</b>, 5 sauts maximum, dont 3 doubles/Axel maximum','<b>Axel obligatoire</b> (peut être en combo)','Axel, simples et doubles <b>2 fois maximum</b>, dont 1 en combo'],
-  spins:['<b>2 pirouettes maximum</b>, différentes','<b>1 combinée avec une assise (sit)</b>, 4 positions maximum','Même pirouette (pied, carre, sens) <b>2 fois maximum</b>','<span class="no">Broken interdit</span>'],
-  steps:['<b>1 Choreo sequence</b>, niveau 1 maximum, 30 s maximum']},page:'p. 9'}},
- cadet:{sp:{...SP_JS,time:['2:30','±5 s'],fam:{...SP_JS.fam,spins:[...SP_JS.fam.spins,'<span class="no">Broken interdit</span>'],steps:['<b>1 footwork</b>, niveau 3 maximum, 40 s maximum']}},
-  lp:{time:['3:30','±10 s'],fam:{
-  jumps:['<b>8 sauts maximum</b> hors sauts de liaison','<b>2 combos maximum</b>, 5 sauts maximum liaisons comprises','<b>Axel obligatoire</b> (simple, double, triple ; peut être en combo)','Axel, simples, doubles et triples <b>2 fois maximum</b>, dont 1 en combo'],
-  spins:['<b>2 pirouettes maximum</b>, différentes','<b>1 combinée avec une assise (sit)</b>, 4 positions maximum','Même pirouette <b>2 fois maximum</b>','<span class="no">Broken interdit</span>'],
-  steps:['<b>1 Choreo sequence</b>, niveau 1 maximum, 30 s maximum']},page:'p. 8-9'}},
- youth:{sp:{...SP_JS,time:['2:30','±5 s'],fam:{...SP_JS.fam,spins:[...SP_JS.fam.spins,'<span class="no">Broken interdit</span>']}}},
- junior:{sp:SP_JS},senior:{sp:SP_JS}
+ tots:{lp:{time:['2:30','±10 s'],page:'p. 9-10',fam:{
+  jumps:[['<b>12 sauts max</b> d\'une rotation, Waltz jump compris','<b>Max 12 one-rotation jumps</b>, Waltz jump included'],['<b>2 combos max</b>, 4 sauts max chacune','<b>Max 2 combos</b> of max 4 jumps'],['Au moins <b>1 toe loop</b> et <b>1 salchow</b> simples','At least <b>one single toe loop</b> and <b>one single salchow</b>'],['Même saut <b>3 fois max</b>','Same jump <b>max 3 times</b>']],
+  spins:[['<b>2 pirouettes</b> différentes, obligatoires','<b>2 spins</b> must be performed, both different'],['Dont <b>1 combinée</b>, 4 positions max','One must be a <b>combination</b>, max 4 positions'],['Seulement <b>upright</b> et <b>sit</b>','<b>Only upright and sit</b> positions'],['!Biellmann','!Biellmann']],
+  steps:[['<b>1 footwork</b>, niveau 1 max, 30 s max','<b>1 footwork</b>, max level 1, max 30 s'],['Niveau 1 : trois int., trois ext., mohawk ouvert, traveling','Level 1: inside three, outside three, open mohawk, traveling']]}}},
+ mini:{lp:{time:['2:45','±10 s'],page:'p. 9',fam:{
+  jumps:[['<b>12 sauts max</b> d\'une rotation','<b>Max 12 one-rotation jumps</b>'],['Axel, 2T et 2S autorisés','Axel, double toe loop and double salchow allowed'],['<b>2 combos max</b>, 5 sauts max','<b>Max 2 combos</b>, max 5 jumps'],['<b>Axel obligatoire</b>','<b>Axel mandatory</b>'],['Axel et doubles <b>2 fois max</b> (1 en combo)','Axel and doubles <b>max twice</b> (one in combo)'],['Même saut simple <b>3 fois max</b>','Same one-rotation jump <b>max 3 times</b>'],['Au moins <b>1 toe loop</b>','At least <b>one toe loop</b> element'],['!2A','!2A']],
+  spins:[['<b>2 pirouettes</b> différentes, obligatoires','<b>2 spins</b> must be performed, both different'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['!Broken, heel, inverted','!Broken, heel, inverted']],
+  steps:[['<b>1 footwork</b>, niveau 2 max, 30 s max','<b>1 footwork</b>, max level 2, max 30 s']]}}},
+ espoir:{sp:{time:['2:00','±5 s'],page:'p. 8',fam:{
+  jumps:[['<b>Axel simple</b>','<b>Single Axel</b>'],['<b>Combo</b> de 2 à 3 sauts, liaisons comprises','<b>Combination</b> of 2 to 3 jumps incl. connecting jumps'],['<b>Saut solo</b> simple ou double (pas un Axel)','<b>Solo jump</b> single or double (not an Axel)'],SAME_SP,['!2A et triples','!Double Axel and triples']],
+  spins:[['<b>1 combinée</b> de 2 positions : <b>sit + camel</b>','<b>1 combination</b>, max 2 positions: <b>sit + camel</b>'],['<b>1 solo camel</b>, différente de celle de la combinée','<b>1 solo camel</b>, not the same camel as in the combo'],NOBROKEN],
+  steps:[['<b>1 footwork</b>, niveau 3 max, 30 s max','<b>1 footwork</b>, max level 3, max 30 s']]}},
+  lp:{time:['3:15','±10 s'],page:'p. 9',fam:{
+  jumps:[['<b>8 sauts max</b> hors liaisons','<b>Max 8 jumps</b> excluding connecting jumps'],['<b>2 combos max</b>, 5 sauts max, 3 doubles/Axel max','<b>Max 2 combos</b>, max 5 jumps, max 3 double/Axel'],['<b>Axel obligatoire</b>','<b>Axel mandatory</b>'],['Axel, simples, doubles <b>2 fois max</b> (1 en combo)','Axel, singles, doubles <b>max twice</b> (one in combo)'],['!2A et triples','!Double Axel and triples']],
+  spins:[['<b>2 pirouettes max</b>, différentes','<b>Max 2 spins</b>, both different'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['Même pirouette <b>2 fois max</b>','Same spin <b>max twice</b>'],NOBROKEN],
+  steps:[['<b>1 Choreo sequence</b>, niveau 1 max, 30 s max','<b>1 Choreo sequence</b>, max level 1, max 30 s']]}}},
 };
-const LP_YJS={time:['4:00','±10 s'],fam:{
- jumps:['<b>8 sauts maximum</b> hors sauts de liaison','<b>3 combos maximum</b>, 5 sauts maximum liaisons comprises','<b>Axel obligatoire</b> (simple, double, triple ; peut être en combo)','Axel, simples, doubles et triples <b>2 fois maximum</b>, dont 1 en combo'],
- spins:['<b>2 pirouettes maximum</b>, différentes','<b>1 combinée avec une assise (sit)</b>, 4 positions maximum','Même pirouette (pied, carre, sens) <b>2 fois maximum</b>'],
- steps:['<b>1 Choreo sequence</b>, niveau 1 maximum, 30 s maximum']},page:'p. 8'};
-D.youth.lp={...LP_YJS,fam:{...LP_YJS.fam,spins:[...LP_YJS.fam.spins,'<span class="no">Broken interdit</span>']}};
-D.junior.lp=LP_YJS;D.senior.lp=LP_YJS;
-const FAMN={jumps:'Sauts',spins:'Pirouettes',steps:'Footwork / Choreo'};
-const BIG=['cadet','youth','junior','senior'];
+D.cadet={sp:{...SP_JS,time:['2:30','±5 s'],fam:{...SP_JS.fam,spins:[...SP_JS.fam.spins,NOBROKEN],steps:[['<b>1 footwork</b>, niveau 3 max, 40 s max','<b>1 footwork</b>, max level 3, max 40 s']]}},
+ lp:{time:['3:30','±10 s'],page:'p. 8-9',fam:{
+  jumps:[['<b>8 sauts max</b> hors liaisons','<b>Max 8 jumps</b> excluding connecting jumps'],['<b>2 combos max</b>, 5 sauts max','<b>Max 2 combos</b>, max 5 jumps'],['<b>Axel obligatoire</b>','<b>Axel mandatory</b>'],['Chaque saut <b>2 fois max</b> (1 en combo)','Each jump <b>max twice</b> (one in combo)']],
+  spins:[['<b>2 pirouettes max</b>, différentes','<b>Max 2 spins</b>, both different'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['Même pirouette <b>2 fois max</b>','Same spin <b>max twice</b>'],NOBROKEN],
+  steps:[['<b>1 Choreo sequence</b>, niveau 1 max, 30 s max','<b>1 Choreo sequence</b>, max level 1, max 30 s']]}}};
+const LP3={time:['4:00','±10 s'],page:'p. 8',fam:{
+ jumps:[['<b>8 sauts max</b> hors liaisons','<b>Max 8 jumps</b> excluding connecting jumps'],['<b>3 combos max</b>, 5 sauts max','<b>Max 3 combos</b>, max 5 jumps'],['<b>Axel obligatoire</b>','<b>Axel mandatory</b>'],['Chaque saut <b>2 fois max</b> (1 en combo)','Each jump <b>max twice</b> (one in combo)']],
+ spins:[['<b>2 pirouettes max</b>, différentes','<b>Max 2 spins</b>, both different'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['Même pirouette <b>2 fois max</b>','Same spin <b>max twice</b>']],
+ steps:[['<b>1 Choreo sequence</b>, niveau 1 max, 30 s max','<b>1 Choreo sequence</b>, max level 1, max 30 s']]}};
+D.youth={sp:{...SP_JS,time:['2:30','±5 s'],fam:{...SP_JS.fam,spins:[...SP_JS.fam.spins,NOBROKEN],steps:[['<b>1 footwork</b>, niveau 4 max, 40 s max','<b>1 footwork</b>, max level 4, max 40 s']]}},lp:{...LP3,fam:{...LP3.fam,spins:[...LP3.fam.spins,NOBROKEN]}}};
+D.junior={sp:SP_JS,lp:LP3};D.senior={sp:SP_JS,lp:LP3};
 
-/* Rappels propres à la catégorie, affichés en tête des vues */
-function catNotes(f,c,pr){
- const n=[],big=BIG.includes(c);
+/* rangées : [texte fr, texte en, valeur fr, valeur en?] */
+const R=(f,e,v,ve)=>[f,e,v,ve??v];
+const QSC=[R('Base atteinte','Basic characteristics','0'),R('1 à 2 bullets','1–2 features','+1'),R('3 à 4 bullets','3–4 features','+2'),R('5 à 6 bullets','5–6 features','+3')];
+const JPOS=[['Très bonne hauteur et longueur','Very good height and length'],['Très bonne extension à la réception, sortie originale','Very good extension on landing and/or creative exit'],['Appel difficile ou inattendu','Difficult and/or unexpected take off'],['Pas clairs juste avant l\'appel','Clear steps/skating movements just before take off'],['Position aérienne difficile, rotation retardée','Difficult position in the air and/or late rotation'],['Fluidité et vitesse à l\'appel et à la réception','Very good flow and horizontal speed in and out'],['Aucun effort visible','Effortless execution'],['En accord avec la musique','Matching the music structure']];
+const JMUST=[R('Downgrade (<<<)','Downgrade (<<<)','-3'),R('Chute','Fall','-3'),R('Réception 2 pieds ou mauvais pied','Landing on two feet or wrong foot','-3'),R('Sortie (stepping out)','Stepping out','-2/-3'),R('2 mains au sol','Two hands on the floor','-3'),R('Double trois ou demi toe loop après réception','Double three or half toe loop after landing','-2/-3'),R('Réception prolongée sur le frein','Direct and prolonged landing on toe stop','-3'),R('Toe loop comme saut de liaison','Toe loop used as connecting jump','-2/-3')];
+const JVAR=[R('Pas de vitesse, hauteur, longueur','No speed, height, length','-1/-2'),R('Sous-rotation (<)','Under-rotated (<)','-1'),R('Demi-rotation (<<)','Half rotated (<<)','-2'),R('Appel incorrect','Take off not technically correct','-1/-2'),R('Pas de rythme dans la combo','No flow/rhythm between combo jumps','-1/-2'),R('Réception non propre','Not clean landing','-1/-2'),R('Longue préparation','Long preparation','-2'),R('Main ou jambe libre au sol','Hand or free leg on the floor','-1'),R('Lutz No Edge','Lutz No Edge','-1')];
+const Q=[
+ ['jumps',['Sauts','Jumps'],{pos:JPOS,must:JMUST,vary:JVAR,notes:[['Sous-roté (<) : QOE <b>+1 max</b>. Demi-roté (<<) : <b>0 max</b>.','Under-rotated (<): QOE <b>max +1</b>. Half rotated (<<): <b>max 0</b>.'],['Sortie forcée qui redécolle = saut solo + QOE de sortie.','Forced landing lifting off again = solo jump with stepping-out QOE.']]}],
+ ['axel',['Axel','Axel'],{pos:JPOS,must:JMUST,vary:JVAR.slice(0,-1),notes:[['Un Waltz jump vaut tentative d\'Axel.','A Waltz jump is accepted as an attempt of the Axel.'],['2A en Espoir et Mini = élément interdit (-1,0).','2A in Espoir or Mini = illegal element (-1.0).']]}],
+ ['lutz',['Lutz / Flip','Lutz / Flip'],{pos:JPOS,must:JMUST,vary:JVAR,notes:[['« Lutz No Edge » : 70 % de la valeur et QOE <b>-1</b>.','“Lutz No Edge”: 70% of value and QOE <b>-1</b>.'],['Carre ext. arrière nette, piqué derrière, corps pas penché vers l\'intérieur.','Clear outside back edge, toe stop behind, body not leaning inside.'],['3 Flip/Lutz max par programme.','Max 3 Flip and/or Lutz per program.']]}],
+ ['combo',['Combos','Combos'],{pos:JPOS,must:JMUST,vary:JVAR,notes:[['<b>Un QOE par saut</b> (hors liaison). Ex. 2T (+1) + NJ + 2S (+1).','<b>One QOE per jump</b> (not connecting). E.g. 2T (+1) + NJ + 2S (+1).'],['Liaison sous-rotée : dégrade le QOE du saut suivant.','Under-rotated connecting jump lowers the next jump\'s QOE.'],['Toe loop en liaison : <b>-2/-3</b> sur le saut d\'avant.','Toe loop as connection: <b>-2/-3</b> on the preceding jump.']]}],
+ ['spins',['Pirouettes','Spins'],{pos:[['Centrage rapide','Quick centering'],['Bon contrôle (entrée, rotation, sortie)','Good control (entry, rotation, exit, changes)'],['Vitesse et accélération','Good speed and acceleration'],['Entrée difficile','Difficult entry'],['Variations difficiles','Difficult variations'],['Rotations équilibrées entre positions','Balanced rotations between positions'],['Rotations bien au-dessus du minimum','Rotations well above the minimum'],['En accord avec la musique','Matching the music'],['Traveling difficile','Difficult traveling'],['Originalité, spectacle','Originality and spectacularism']],
+  must:[R('2 mains au sol','Two hands on the floor','-3'),R('Sortie d\'assise sur 2 pieds','Sit spin two feet exit','-3'),R('Inverted jambe pliée','Inverted with bent leg','-2/-3'),R('Assise sans verticalisation','Sit spin without verticalization','-2/-3'),R('Chute','Fall','-3')],
+  vary:[R('Mauvaises positions, lenteur','Wrong positions, slowness','-1 à -3','-1 to -3'),R('Changement de pied mal fait','Change of foot not correct','-1 à -3','-1 to -3'),R('Non centrée','Moving / not centered','-2/-3'),R('Main ou jambe libre au sol','Hand or free leg on the floor','-2/-3'),R('Mauvais traveling','Bad traveling','-1'),R('Sortie d\'assise sur le frein','Sit spin toe stop exit','-2'),R('Changement de pied avec déplacement d\'axe','Change of foot with traveling axis','-2'),R('Contrôle faible','Poor control','-2'),R('2 pieds au sol avec élan (combinée)','Two feet down with momentum (combo)','-2')],
+  notes:[['Combinée : <b>un seul QOE</b>.','Combination spin: <b>one QOE</b> only.'],['Sans variation difficile : <b>jamais +3</b>.','No difficult variation: <b>never +3</b>.'],['Position finale mal atteinte : QOE négatif.','Problems reaching the final position: negative QOE.']]}],
+ ['steps',['Footwork','Footwork'],{pos:[['Carres profondes et propres','Deep and clean edges'],['Clarté et précision','Clearness and precision'],['Corps entier impliqué (3 moments)','Whole body involvement (3 moments)'],['Énergie','Good energy'],['Vitesse et accélération','Speed and acceleration'],['Structure musicale','Matching music structure'],['Musicalité','Musicality'],['Créativité','Creativity and originality'],['Tracé complexe','Intricate pattern'],['Répartition logique','Even and logical distribution']],
+  must:[R('Chute','Fall','-3')],vary:[R('Trébuchement','Stumble','-1/-2'),R('Hors tempo','Out of time','-1/-2'),R('Vitesse faible','Poor speed','-1'),R('Carres faibles','Poor edges','-2'),R('Tracé faible','Poor pattern','-2'),R('Manque de musicalité','Lack of musicality','-1 à -3','-1 to -3'),R('Mauvaise répartition','Poor distribution','-2')],notes:[]}],
+ ['choreo',['Choreo','Choreo'],{pos:[['Pas nouveaux','New steps'],['Tracé complexe','Intricate pattern'],['Original et spectaculaire','Original and spectacular'],['Variété','Variety'],['Musicalité','Musicality'],['Thème et musique','Matching theme and music'],['Mouvements clairs','Clear movements'],['Énergie','Good energy'],['Corps entier impliqué','Whole body involvement']],
+  must:[R('Chute','Fall','-3')],vary:[R('Manque de musicalité','Lack of musicality','-1 à -3','-1 to -3'),R('Trébuchement','Stumble','-1/-2'),R('Hors tempo','Out of time','-1/-2'),R('Énergie faible','Poor energy','-1/-2'),R('Performance faible','Poor performance','-1/-2'),R('Manque d\'originalité','Poor originality','-1 à -3','-1 to -3'),R('Tracé faible','Poor pattern','-2')],notes:[]}]
+];
+/* Panel technique : sections [titre, rows|bullets] */
+const T=[
+ ['jumps',['Sauts','Jumps'],[
+  [['Rotation','Rotation'],'rows',[R('Sous-roté < · manque ≤ ¼','Under-rotated < · missing ≤ ¼','-30 %','-30%'),R('Demi-roté << · manque ¼ à ½','Half rotated << · ¼ to ½','-50 %','-50%'),R('Downgrade <<< · manque > ½','Downgraded <<< · > ½','-1 rot.','-1 rot.')]],
+  [['Bon à savoir','Good to know'],'list',[['Triples et quadruples : < = -20 %, << = -40 % (triples) / -30 % (quad).','Triples/quads: < = -20%, << = -40% (triples) / -30% (quads).'],['Réception sur 2 pieds (pas croisés) = downgrade.','Landing on two feet (not crossed) = downgraded.'],['Appel triché de plus de ½ tour = downgrade, jugé à vitesse normale.','Cheated entry over ½ turn = downgraded, normal speed only.'],['Sur-roté d\'¼ : 2T devient 3T<<<.','Over-rotated by ¼: 2T is called 3T<<<.'],['Manque à peine visible (< 1/5) sans correction : complet.','Barely visible (< 1/5) with no correction: complete.'],['Lutz non conforme = Lutz No Edge (70 %). Non déclaré = Flip.','Lutz not fulfilled = Lutz No Edge (70%). Not declared = Flip.'],['Thoren = 1 rotation. Toe Walley = Toe loop.','Thoren = single rotation. Toe Walley = Toe loop.'],['3 Flip/Lutz max ; saut solo répété = étoilé.','Max 3 Flip/Lutz; repeated solo jump = starred.'],['Axel non tenté : -1,0 et dernier saut solo étoilé.','Axel not attempted: -1.0 and last solo jump starred.']]]]],
+ ['combo',['Combos','Combos'],[
+  [['Bonus sans liaison','Bonus without connecting jumps'],'rows',[R('Axel-2T · Mini','Axel-2T · Mini','+10 %','+10%'),R('Double-double · Mini, Espoir, Cadet long','Double-double · Mini, Espoir, Cadet LP','+10 %','+10%'),R('Double-triple','Double-triple','+20 %','+20%'),R('Triple-triple','Triple-triple','+30 %','+30%')]],
+  [['Appel','Calling'],'list',[['Rupture du rythme ou appui de la jambe libre = combo interrompue.','Rhythm break or free leg support = interrupted combo.'],['Double trois à la réception = fin de la combo.','Double three on landing stops the combo.'],['« 2A Solo Jump, New Element, 1Th+2S Combo Jump ».','“2A Solo Jump, New Element, 1Th+2S Combo Jump”.'],['Combo « saved » (Espoir à Senior) : <b>50 %</b> de la valeur.','“Saved” combo (Espoir to Senior): <b>50%</b> of value.'],['Combo identique répétée : la 2e étoilée, sans pénalité.','Same combo repeated: second starred, no penalty.']]]]],
+ ['spins',['Pirouettes','Spins'],[
+  [['Confirmation','Confirmation'],'rows',[R('Pirouette solo','Solo spin','3 rot.'),R('Chaque position de combinée','Each position in a combo','2 rot.'),R('Position difficile','Difficult position','2 rot.')]],
+  [['Positions difficiles','Difficult positions'],'rows',[R('Biellmann · UB','Biellmann · UB','2 + 80 %','2 + 80%'),R('Biellmann Heel · UBH','Biellmann Heel · UBH','3 + 40 %','3 + 40%'),R('Split · US','Split · US','1 + 40 %','1 + 40%'),R('Torso · UT','Torso · UT','1 + 50 %','1 + 50%'),R('Layback · UL','Layback · UL','1 + 30 %','1 + 30%'),R('Upright Forward · UF','Upright Forward · UF','1 + 20 %','1 + 20%'),R('Upright Heel · UH','Upright Heel · UH','20 %','20%'),R('Sit Sideways · SS','Sit Sideways · SS','60 %','60%'),R('Sit Forward · SF','Sit Forward · SF','50 %','50%'),R('Sit Twist · ST','Sit Twist · ST','40 %','40%'),R('Sit Behind · SB','Sit Behind · SB','20 %','20%'),R('Camel Sideways · CS','Camel Sideways · CS','60 %','60%'),R('Camel Forward · CF','Camel Forward · CF','40 %','40%'),R('Camel Layover · CL','Camel Layover · CL','20 %','20%'),R('Broken Sideways / Forward','Broken Sideways / Forward','60 / 40 %','60 / 40%'),R('Heel Sideways / Forward / Layover','Heel Sideways / Forward / Layover','60 / 40 / 20 %','60 / 40 / 20%'),R('Inverted Bryant · IB','Inverted Bryant · IB','25 %','25%'),R('Standard Variation · SV','Standard Variation · SV','20 %','20%')]],
+  [['Variations difficiles','Difficult variations'],'rows',[R('Entrée difficile · DE','Difficult entry · DE','15 %','15%'),R('Changement difficile · DC','Difficult change · DC','15 %','15%'),R('Sit entre 2 camels · SBC','Sit between camels · SBC','15 %','15%'),R('6 rot. solo / 4 inverted · R6/R4','6 rot. solo / 4 inverted · R6/R4','20 %','20%'),R('Deux sens · BD','Both directions · BD','15 %','15%'),R('Pieds différents · DF','Different feet · DF','20 %','20%')]],
+  [['Bon à savoir','Good to know'],'list',[['Chaque position/variation difficile : 1 fois par programme. Répétée = position de base étoilée.','Each difficult position/variation once per program. Repeated = basic position starred.'],['SV : 1 par position, 3 max. Camel, Heel et Broken partagent leurs positions (« Used »).','SV: one per position, max 3. Camel, Heel, Broken share positions (“Used”).'],['1 seule position confirmée en combinée = combinée étoilée.','Only one position confirmed in a combo = whole combo starred.'],['BREAK (chute, 2 changements de pied, changement d\'axe, pumping) : la suite est étoilée.','BREAK (fall, two foot changes, axis change, pumping): the rest is starred.'],['Sit obligatoire non tentée : -1,0. Tentée non confirmée : 50 %.','Mandatory sit not attempted: -1.0. Attempted, not confirmed: 50%.'],['Upright final sur le même pied = sortie, sauf variation ou position artistique.','Final upright on same foot = exit, unless variation or artistic position.'],['Cadet à Senior : entrée solo de 4 trois max, sinon étoilée.','Cadet to Senior: solo entry max four 3-turns, else starred.'],['Broken sans lever les 2 roues = Camel.','Broken without lifting both wheels = Camel.']]]]],
+ ['steps',['Footwork','Footwork'],[
+  [['Niveaux','Levels'],'rows',[R('Base · StB','Base · StB','—'),R('Niveau 1 · 1 feature (1 ou 2)','Level 1 · 1 feature (1 or 2)','4 virages','4 turns'),R('Niveau 2 · 2 features (dont 1 ou 2)','Level 2 · 2 features (incl. 1 or 2)','6 virages','6 turns'),R('Niveau 3 · 3 features','Level 3 · 3 features','8 virages','8 turns'),R('Niveau 4 · 4 features','Level 4 · 4 features','10 virages','10 turns')]],
+  [['Features','Features'],'list',[['<b>1. Body movements</b> : 3, haut / moyen / bas, avec des pas entre eux.','<b>1. Body movements</b>: 3, high / medium / low, steps in between.'],['<b>2. Choctaws</b> : 2, un horaire et un anti-horaire.','<b>2. Choctaws</b>: 2, one clockwise and one anticlockwise.'],['<b>3. Cluster</b> : 3 virages différents sur un pied, confirmés.','<b>3. Cluster</b>: 3 different turns on one foot, confirmed.'],['<b>4. Deux pieds</b> : virages répartis pied droit / pied gauche.','<b>4. Different feet</b>: turns evenly split right / left.']]],
+  [['Bon à savoir','Good to know'],'list',[['Virages comptés : rocker, counter, bracket, traveling, loop. 2 fois max par type.','Counted turns: rocker, counter, bracket, traveling, loop. Max twice each.'],['Le trois ne compte pas pour le niveau.','Three turns do not count for the level.'],['1 saut d\'une rotation max ; au-delà = interdit (-1,0).','Max one 1-rotation jump; more = illegal (-1.0).'],['Niveau max ≤ 3 : plus d\'un virage en trop = -1 niveau.','Max level ≤ 3: more than one extra turn = -1 level.'],['TS « start element », CTR chrono et « Time », AS confirme features 1 et 2.','TS “start element”, CTR timing and “Time”, AS confirms features 1 and 2.']]]]],
+ ['choreo',['Choreo','Choreo'],[
+  [['Niveaux','Levels'],'rows',[R('Base · ChStB','Base · ChStB','—'),R('Niveau 1 · bracket, rocker, counter, loop','Level 1 · bracket, rocker, counter, loop','3 virages','3 turns')]],
+  [['Bon à savoir','Good to know'],'list',[['Chaque virage compté 1 fois ; au-delà du 3e, rien ne compte.','Each turn counted once; nothing after the 3rd.'],['Virages séparés par des pas, pas en cluster.','Turns separated by steps, not in a cluster.'],['Traveling : pas compté pour le niveau.','Traveling does not count for the level.']]]]]
+];
+const PEN={ref:[R('Genou au sol > 1 fois ou > 5 s','Kneeling > once or > 5 s','1,0','1.0'),R('Costume non conforme','Costume violation','1,0','1.0'),R('Durée hors tolérance','Time out of tolerance','0,5 / 10 s','0.5 / 10 s'),R('> 10 s avant le 1er mouvement','> 10 s before first movement','0,5','0.5'),R('Paroles inappropriées, narration','Inappropriate lyrics, narration','1,0','1.0'),R('Sortie de piste, barrière','Outside surface, barrier','0,5','0.5'),R('Entrée/sortie hors délai','Entry/exit time not respected','0,5','0.5')],
+ tp:[R('Saut en trop dans le footwork','Extra jump in footwork','1,0','1.0'),R('Élément obligatoire manquant','Missing mandatory element','1,0','1.0'),R('Élément interdit','Illegal element','1,0','1.0'),R('Position obligatoire non tentée','Mandatory spin position not attempted','1,0','1.0')],
+ falls:[R('1 chute','1 fall','1,0','1.0'),R('2 chutes','2 falls','2,0','2.0'),R('3 chutes','3 falls','3,5 · 3,3*','3.5 · 3.3*'),R('4 chutes','4 falls','5,5 · 4,9*','5.5 · 4.9*'),R('5 chutes','5 falls','8,0 · 6,8*','8.0 · 6.8*'),R('6 chutes','6 falls','11,0 · 9,0*','11.0 · 9.0*')]};
+const GEN=[['Éléments en trop : étoilés (0), <b>sans pénalité</b>.','Elements in excess: starred (0), <b>not penalized</b>.'],['Toute tentative occupe une case.','All attempts occupy a box.'],['Genou ou corps au sol : 1 fois, 5 s max.','Kneeling or lying: once, max 5 s.'],['Même position de pirouette : 2 fois max.','Same spin position: max twice.'],['Feuille de contenu : heure du footwork et Lutz obligatoires.','Content sheet: footwork start time and Lutz mandatory.'],['En cas de doute : au bénéfice du patineur.','In case of doubt: in favour of the skater.'],['Échauffement : durée + 2 min ; 6 patineurs max (Cadet+), 8 sinon.','Warm-up: program time + 2 min; max 6 skaters (Cadet+), 8 otherwise.']];
+const COMP=[R('Skating Skills','Skating Skills','0,25–10','0.25–10'),R('Transitions','Transitions','0,25–10','0.25–10'),R('Performance','Performance','0,25–10','0.25–10'),R('Choreography','Choreography','0,25–10','0.25–10')];
+/* ===== LOGIQUE ===== */
+const UI={sp:['Programme court','Short program'],lp:['Programme long','Long program'],judge:['Juge · QOE','Judge · QOE'],panel:['Panel · appel','Panel · calls'],gen:['Général','General'],comp:['Composantes','Components'],pen:['Pénalités','Penalties'],
+ fam:{jumps:['Sauts','Jumps'],spins:['Pirouettes','Spins'],steps:['Footwork / Choreo','Footwork / Choreo']},no:['INTERDIT','NOT ALLOWED'],
+ scale:['Échelle positive','Positive scale'],must:['QOE imposé','Mandatory QOE'],vary:['QOE à moduler','Variable QOE'],bul:['Bullets positifs','Positive bullets'],know:['Bon à savoir','Good to know'],
+ soon:['Pas encore disponible','Not available yet'],soonT:['Seul Free Skating Elite/N1 est rempli pour l\'instant.','Only Free Skating Elite/N1 is filled in for now.'],
+ src:['Source : Free 2027, World Skate','Source: Free 2027, World Skate'],ref:['Juge arbitre','Referee'],tp:['Panel technique','Technical panel'],falls:['Total des chutes','Total for falls'],fallsN:['* Tots et Mini','* Tots and Mini'],
+ penN:['Retiré de la somme technique + composantes. Élément manquant : dernier élément du groupe étoilé. Une tentative n\'est jamais un élément manquant.','Deducted from technical + components. Missing element: last element of that group starred. An attempt is never a missing element.'],
+ compN:['Note de 0,25 à 10 par pas de 0,25. Au 1er patineur, chaque juge s\'aligne à 0,50 max de la moyenne. Grille détaillée : Artistic Impression Manual (à fournir).','Scored 0.25 to 10 in 0.25 steps. After the first skater, judges adjust within 0.50 of the average. Full criteria: Artistic Impression Manual (to be provided).']};
+const BIG=['cadet','youth','junior','senior'];
+const $=i=>document.getElementById(i);
+let st={spec:0,lvl:0,cat:'espoir',prog:'lp',lang:'fr'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('rglo')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rglo',JSON.stringify(st))}catch(e){}};
+const L=()=>st.lang==='en'?1:0;
+const t=x=>Array.isArray(x)?x[L()]:x;
+const chip=(k,v,l,on,dis)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${l}</button>`;
+const item=x=>{const s=t(x);return s[0]==='!'?`<li class="no"><span class="tag">${t(UI.no)}</span>${s.slice(1)}</li>`:`<li>${s}</li>`};
+const cls=v=>/^[+]/.test(v)?'pos':/^-[0-9]/.test(v)?'neg':'';
+const rows=a=>`<div class="rows">${a.map(r=>{const v=L()?r[3]:r[2];return `<div class="r"><span>${L()?r[1]:r[0]}</span><em class="${cls(v)}">${v}</em></div>`}).join('')}</div>`;
+const blist=a=>`<ul class="blist">${a.map(x=>`<li>${t(x)}</li>`).join('')}</ul>`;
+const sec=(h,body)=>`<div class="sec"><h3>${t(h)}</h3>${body}</div>`;
+const stepsKey=()=>/Choreo/.test(D[st.cat][st.prog].fam.steps[0][1])?'choreo':'steps';
+
+function catNotes(f){
+ const c=st.cat,pr=st.prog,n=[],big=BIG.includes(c);
  if(f==='jumps'){
-  if(c==='tots'||c==='mini')n.push('Tous les sauts de la combo sont appelés, quelle que soit leur place (ex. 1Lo+1Lo+1Th+1F). Les sauts de liaison ont une valeur.');
-  if(c==='espoir')n.push('Sauts d\'une rotation en 1re ou dernière place de la combo : appelés, crédités et comptés dans le total. Au milieu : NJ.');
-  if(big)n.push('Sauts d\'une rotation en 1re ou dernière place de la combo : appelés, <b>sans valeur</b>, comptés dans le total. Au milieu : NJ.');
-  if(c!=='tots'&&c!=='mini')n.push('Combo « saved » (toe loop de sauvetage, sortie + trois, demi Thoren + trois, main au sol) : <b>50 %</b> de la valeur de base.');
-  if(c==='junior'||c==='senior')n.push('Plus d\'un saut de liaison entre doubles/triples : le saut suivant perd le bonus de combo.');
-  if(c==='mini')n.push('Bonus sans liaison : +10 % Axel-double toe, +10 % double-double.');
-  if(c==='espoir'||(c==='cadet'&&pr==='lp'))n.push('Bonus sans liaison : +10 % double-double (Espoir et Cadet en long).');
-  if(big&&pr==='lp')n.push('+10 % sur les sauts après la moitié du programme long.');
+  if(c==='tots'||c==='mini')n.push(['Tous les sauts de la combo sont appelés ; les liaisons ont une valeur.','All jumps in the combo are called; connecting jumps have value.']);
+  if(c==='espoir')n.push(['Saut simple en 1re ou dernière place de combo : appelé, crédité, compté. Au milieu : NJ.','Single jump first or last in combo: called, credited, counted. In the middle: NJ.']);
+  if(big)n.push(['Saut simple en 1re ou dernière place de combo : appelé, <b>sans valeur</b>, compté. Au milieu : NJ.','Single jump first or last in combo: called, <b>no value</b>, counted. In the middle: NJ.']);
+  if(c!=='tots'&&c!=='mini')n.push(['Combo « saved » : <b>50 %</b>.','“Saved” combo: <b>50%</b>.']);
+  if(c==='junior'||c==='senior')n.push(['Plus d\'une liaison entre doubles/triples : pas de bonus combo sur le saut suivant.','More than one connecting jump between doubles/triples: next jump loses combo bonus.']);
+  if(big&&pr==='lp')n.push(['+10 % sur les sauts après la mi-programme.','+10% on jumps after half of the program.']);
  }
  if(f==='spins'){
-  if(c==='junior'||c==='senior')n.push('Broken ankle autorisé, 2 fois maximum par programme (tous pieds, carres, sens confondus).');else n.push('<span class="no">Broken interdit dans cette catégorie.</span>');
-  if(big)n.push('Pirouette solo : entrée de 4 trois maximum, sinon étoilée.');
-  if(c==='tots')n.push('Upright en fin de combinée : compté normalement (seules upright et sit sont permises).');
-  if(c!=='tots')n.push('Bonus pieds différents (DF) possible : +20 % sur la combinée la plus difficile.');
+  n.push(c==='junior'||c==='senior'?['Broken autorisé, 2 fois max.','Broken allowed, max twice.']:['!Broken interdit dans cette catégorie.','!Broken not allowed in this category.']);
+  if(big)n.push(['Solo : entrée de 4 trois max, sinon étoilée.','Solo spin: max four 3-turns entry, else starred.']);
+  if(c!=='tots')n.push(['Pieds différents (DF) : +20 % sur la combinée la plus difficile.','Different feet (DF): +20% on the harder combo.']);
  }
  if(f==='steps'){
-  const p=D[c][pr];const l=p.fam.steps[0].replace(/<[^>]+>/g,'');n.push('Ici : '+l+'.');
-  if(c==='tots')n.push('Niveau 1 Tots : trois intérieur, trois extérieur, mohawk ouvert, traveling, un de chaque confirmé (2 tentatives par type). Aucune feature exigée.');
-  if(/niveau [123] /.test(l)&&!/Choreo/.test(l))n.push('Niveau max ≤ 3 : plus d\'un virage en trop par rapport au niveau max = niveau baissé de 1.');
+  n.push([D[c][pr].fam.steps[0][0],D[c][pr].fam.steps[0][1]]);
+  if(c==='tots')n.push(['Niveau 1 : trois int., trois ext., mohawk ouvert, traveling confirmés. Aucune feature exigée.','Level 1: inside three, outside three, open mohawk, traveling confirmed. No features required.']);
  }
- return n.length?`<div class="cat">${n.map(x=>'• '+x).join('<br>')}</div>`:'';
+ return n.length?`<div class="cat">${n.map(x=>{const s=t(x);return s[0]==='!'?`<div class="no">${s.slice(1)}</div>`:`<div>${s}</div>`}).join('')}</div>`:'';
 }
-
-/* QOE par élément */
-const JPOS=['Très bonne hauteur et longueur','Très bonne extension à la réception et/ou sortie originale et créative','Appel difficile et/ou inattendu','Pas et mouvements clairs juste avant l\'appel','Position aérienne difficile et artistique et/ou rotation retardée','Très bonne fluidité et vitesse horizontale à l\'appel et à la réception','Aucun effort visible (le saut paraît facile)','Exécution en accord avec la structure musicale'];
-const JMUST=[['Downgrade (<<<)','-3'],['Chute','-3'],['Réception deux pieds ou mauvais pied','-3'],['Sortie (stepping out)','-2 ou -3'],['Deux mains au sol à la réception','-3'],['Double trois ou demi toe loop après réception','-2 ou -3'],['Réception directe et prolongée sur le frein','-3'],['Toe loop utilisé comme saut de liaison','-2 ou -3']];
-const JVARY=[['Pas de vitesse, hauteur, longueur ; mauvaise position en l\'air','-1 ou -2'],['Sous-rotation (<)','-1'],['Demi-rotation (<<)','-2'],['Appel techniquement non correct','-1 ou -2'],['Pas de fluidité ni de rythme entre les sauts d\'une combo','-1 ou -2'],['Réception non propre (position, carre, frein)','-1 ou -2'],['Longue préparation','-2'],['Main ou jambe libre au sol à la réception','-1'],['Lutz No Edge','-1']];
-const Q=[
- ['jumps','Sauts solo',{pos:JPOS,must:JMUST,vary:JVARY,notes:['Sous-rotation (<) : QOE <b>+1 maximum</b>. Demi-rotation (<<) : QOE <b>0 maximum</b>.','Sortie forcée qui fait décoller une 2e fois = saut solo avec QOE négatif de sortie.']}],
- ['axel','Axel',{pos:JPOS,must:JMUST,vary:JVARY.filter(x=>x[0]!=='Lutz No Edge'),notes:['Axel obligatoire en long (toutes catégories sauf Tots) et en court.','Un Waltz jump vaut tentative d\'Axel : pas de pénalité d\'élément manquant.','En Espoir et Mini, le 2A est un élément interdit (-1,0).']}],
- ['lutz','Lutz / Flip',{pos:JPOS,must:JMUST,vary:JVARY,notes:['Lutz déclaré mais critères non remplis : « Lutz No Edge », 70 % de la valeur, QOE <b>-1</b> à prendre en compte.','Critères du Lutz : carre extérieure arrière nette avant le piqué ; piqué derrière la jambe porteuse ; corps au moins perpendiculaire au sol, pas penché vers l\'intérieur.','3 Flip et/ou Lutz maximum par programme : les suivants sont étoilés.']}],
- ['combo','Combos',{pos:JPOS,must:JMUST,vary:JVARY,notes:['<b>Chaque saut</b> de la combo (hors liaison) reçoit son propre QOE. Ex. 2T (+1) + NJ + 2S (+1).','Un saut de liaison sous-roté dégrade le QOE du saut suivant.','Toe loop utilisé en liaison : <b>-2 ou -3 obligatoire</b> sur le double ou triple qui précède.','« Saving toe loop » = sortie pour les juges, appelé NO JUMP.']}],
- ['spins','Pirouettes',{pos:['Centrage rapide','Bon contrôle (entrée, rotation, sortie, changement de pied ou de position)','Bonne vitesse et accélération','Entrée difficile (fly camel, butterfly…)','Variations difficiles ; mouvements qui modifient l\'équilibre','Nombre de rotations équilibré entre positions (combinée)','Nombre de rotations bien supérieur au minimum','Accord avec la structure musicale','Traveling difficile','Originalité et spectacle'],
-  must:[['Deux mains au sol pour éviter la chute','-3'],['Sortie d\'assise sur deux pieds','-3'],['Inverted jambe pliée pour atteindre le minimum de rotations','-2 ou -3'],['Assise sans verticalisation avant de descendre (solo ou 1re de la combo)','-2 ou -3'],['Chute','-3']],
-  vary:[['Mauvaises positions, lenteur','-1 à -3'],['Changement de pied mal exécuté (courbe, frein, carres, pumping)','-1 à -3'],['Pirouette qui se déplace, non centrée','-2 ou -3'],['Main ou jambe libre au sol pour éviter la chute','-2 ou -3'],['Mauvais traveling','-1'],['Sortie d\'assise sur le frein','-2'],['Changement de pied avec déplacement de l\'axe','-2'],['Contrôle faible (entrée, rotation, sortie, position)','-2'],['Deux pieds au sol entre deux pirouettes de la combinée avec prise d\'élan','-2']],
-  notes:['Combinée : <b>un seul QOE</b> pour toute la pirouette.','Sans aucune variation difficile : <b>jamais +3</b>.','Position difficile valorisée seulement si elle change vraiment l\'équilibre (étirement, tension).','Mouvement chorégraphique pendant la rotation : pas une position difficile, mais peut être valorisé.','Problème pour atteindre la position finale : QOE négatif.']}],
- ['steps','Footwork',{pos:['Carres profondes et propres (entrées et sorties de changements de sens)','Clarté et précision','Implication du corps entier (bras, tête, épaules, buste, jambe libre) à au moins 3 moments','Bonne énergie','Bonne vitesse et accélération','Accord avec la structure musicale','Musicalité','Créativité et originalité','Tracé complexe','Répartition régulière et logique des pas et virages'],
-  must:[['Chute','-3']],vary:[['Trébuchement','-1 ou -2'],['Hors tempo','-1 ou -2'],['Vitesse et accélération faibles','-1'],['Carres faibles','-2'],['Tracé faible','-2'],['Manque de musicalité','-1 à -3'],['Mauvaise répartition','-2']],notes:[]}],
- ['choreo','Choreo',{pos:['Pas nouveaux, enchaînements nouveaux','Tracé complexe','Original et spectaculaire','Variété','Musicalité','Accord avec le thème et la musique','Mouvements clairs','Bonne énergie','Contrôle et implication du corps entier'],
-  must:[['Chute','-3']],vary:[['Manque de musicalité','-1 à -3'],['Trébuchement','-1 ou -2'],['Hors tempo','-1 ou -2'],['Énergie faible','-1 ou -2'],['Performance faible','-1 ou -2'],['Manque d\'originalité et/ou de spectacle','-1 à -3'],['Tracé faible','-2']],notes:[]}]
-];
-const QFAM={jumps:'jumps',spins:'spins',steps:'steps'};
-
-/* Panel technique : règles d'appel */
-const T=[
- ['jumps','Sauts',()=>`
- <div class="sec"><h3>Rotation</h3>${tbl([['Sous-roté <','Manque ≤ ¼ tour','-30 % (1 et 2 rot.), -20 % (3 et 4 rot.)'],['Demi-roté <<','Manque > ¼ et ≤ ½ tour','-50 % (1 et 2 rot.), -40 % (3), -30 % (4)'],['Downgrade <<<','Manque > ½ tour','Valeur d\'une rotation de moins']],['Appel','Critère','Valeur'])}</div>
- <div class="sec"><h3>Downgrade aussi quand</h3>${list(['Réception sur deux pieds (pas en position croisée).','Demi-roté avec ouverture en l\'air et réception ouverte.','Appel triché de plus d\'½ tour (Toe loop, Salchow, Loop) : jugé à vitesse normale, jamais au ralenti.','Toe loop pris directement en avant comme un Waltz sur le frein.','Saut sur-roté d\'¼ : appelé au nombre de rotations supérieur, downgradé (2T → 3T<<<).'])}</div>
- <div class="sec"><h3>Cas particuliers</h3>${list(['Manque à peine visible (moins d\'1/5 de tour) sans correction : saut complet.','Ne pas confondre sous-rotation et réception imparfaite (frein, carre, hésitation).','Saut vs No Jump : appel, envol et réception doivent être reconnaissables.','Lutz : critères non remplis = « Lutz No Edge » (70 %). Lutz non déclaré sur la feuille = Flip. Appel du Lutz jamais revu au ralenti.','Thoren = saut d\'une rotation. Toe Walley = Toe loop.','3 Flip et/ou Lutz maximum par programme, les suivants étoilés.','Simples, Axel, doubles, triples : 2 fois maximum (au-dessus de Mini), dont 1 en combo.','Saut solo répété à l\'identique : le 2e est étoilé, sans pénalité.','Sauts simples dans une transition à intention chorégraphique (sauf Tots, Mini) : le panel peut ne pas les appeler.','Axel obligatoire non tenté : -1,0 et le dernier saut solo autorisé est étoilé (vérification CTR avec le DO).'])}</div>`],
- ['combo','Combos',()=>`
- <div class="sec"><h3>Bonus sans saut de liaison</h3>${tbl([['Axel-double toe','Mini','+10 %'],['Double-double','Mini, Espoir, Cadet (long)','+10 %'],['Double-triple / triple-double','Toutes','+20 %'],['Triple-triple','Toutes','+30 %']],['Combo','Catégories','Bonus'])}<p class="src">Le 2A compte comme triple. Pas de bonus sur un downgrade.</p></div>
- <div class="sec"><h3>Combo interrompue</h3>${list(['Rupture du rythme ou appui de la jambe libre avec transfert de poids = interruption.','Double trois à la réception = fin de la combo.','Changement de pied avec transfert de poids = deux éléments.','Appel : « 2A Solo Jump, New Element, 1Th+2S Combo Jump ».','Combo sauvée sans rupture : élévation d\'au moins ½ tour puis trois rapide (le saut de sauvetage est NJ).'])}</div>
- <div class="sec"><h3>Combo « saved » (Espoir à Senior)</h3>${list(['Toe loop de sauvetage, sortie + trois, demi Thoren + trois, sortie avec mains au sol.','Appel « saved » : toute la combo à <b>50 %</b> de sa valeur de base. Court et long.'])}</div>
- <div class="sec"><h3>Répétition</h3>${list(['Deux combos identiques = mêmes sauts dans le même ordre : la 2e est étoilée, sans pénalité.','Doute après revue : décision en faveur du patineur.'])}</div>`],
- ['spins','Pirouettes',()=>`
- <div class="sec"><h3>Confirmation</h3>${list(['Solo : <b>3 rotations</b> minimum. Combinée : <b>2 rotations</b> par position.','Upright : jambe porteuse tendue ou légèrement fléchie. Sit : hanches pas plus hautes que le genou porteur. Camel : genou et talon libres pas sous la hanche.','Positions à valeur de base : Heel, Broken, Inverted.','Position difficile confirmée si tenue <b>2 rotations</b>.','Une seule position confirmée dans une combinée : toute la combinée étoilée.','Plus de 2 rotations d\'entrée ou pour atteindre la position difficile : une seule position.','Chute : solo confirmée si 3 rotations faites ; en combinée, positions tenues 2 rotations avant la chute confirmées.','Broken sans lever les deux roues : appelé Camel.'])}</div>
- <div class="sec"><h3>Positions difficiles (une fois par programme)</h3>${tbl([['Upright','Biellmann UB','2 + 80 %'],['','Biellmann Heel UBH','3 + 40 %'],['','Split US','1 + 40 %'],['','Torso UT','1 + 50 %'],['','Layback UL','1 + 30 %'],['','Forward UF','1 + 20 %'],['','Heel UH','20 %'],['Sit','Sideways SS','60 %'],['','Forward SF','50 %'],['','Twist ST','40 %'],['','Behind SB','20 %'],['Camel','Sideways CS','60 %'],['','Forward CF','40 %'],['','Layover CL','20 %'],['Broken','Sideways BS / Forward BF','60 % / 40 %'],['Heel','Sideways HS / Forward HF / Layover HL','60 % / 40 % / 20 %'],['Inverted','Bryant IB','25 %'],['Toutes','Standard Variation SV','20 %']],['Base','Position','Valeur'])}<p class="src">SV : 1 par position de base, 3 maximum par programme. Une seule position difficile par position de base (la plus forte est appelée). Position difficile répétée : la position de base est étoilée. Camel, Heel et Broken partagent leurs positions difficiles (« Used »).</p></div>
- <div class="sec"><h3>Variations difficiles (une fois par programme)</h3>${tbl([['Entrée difficile DE','Fly camel, butterfly, leg hold, illusion, acrobatique','15 % sur la 1re position'],['Changement difficile DC','Butterfly, fly camel, illusion, saut','15 % sur les positions suivantes'],['Sit entre deux camels SBC','C + S (+ S) + C','15 % sur la sit et les suivantes'],['Rotations R6 / R4','6 rotations en solo, 4 en inverted','20 %'],['Deux sens BD','Changement de sens de rotation','15 % sur les suivantes'],['Pieds différents DF','Combo 1 avant, combo 2 arrière (ou inverse), Mini à Senior','20 % sur la plus difficile']],['Variation','Condition','Bonus'])}<p class="src">Le bonus s'arrête dès qu'une position suivante n'est pas confirmée. DC : positions avant et après confirmées. DE : la position qui suit doit être confirmée, sans changement de pied.</p></div>
- <div class="sec"><h3>Combinée interrompue (BREAK)</h3>${list(['Chute, deux changements de pied consécutifs, changement de pied avec changement d\'axe, pumping net.','Tout ce qui suit le BREAK est étoilé (même case). Variations après le BREAK : considérées utilisées.','Une seule position restante confirmée : combinée étoilée. Sit obligatoire après le BREAK : combinée à 50 %.','Un pumping + un rattrapage (trois, mouvement du pied) tolérés. Doute : en faveur du patineur.'])}</div>
- <div class="sec"><h3>Autres règles d'appel</h3>${list(['Upright en fin de pirouette sur le même pied : sortie, sauf variation difficile, changement de pied ou position artistique claire.','Deux combinées « identiques » (mêmes positions, pied, carre, ordre consécutif) : la 2e étoilée, sans pénalité.','Sit obligatoire non tentée : -1,0. Tentée non confirmée : combinée à 50 % (en long, celle de moindre valeur si tentée dans les deux).','Annonce Camel/Heel : « Camel Forward Confirmed, Position Forward confirmed ».','Le TS appelle toutes les variations ; le CTR annonce « Used » si déjà utilisée.'])}</div>`],
- ['steps','Footwork',()=>`
- <div class="sec"><h3>Niveaux</h3>${tbl([['StB','Exigences de base','—'],['St1','4 virages','1 feature (1 ou 2)'],['St2','6 virages','2 features différentes (dont 1 ou 2)'],['St3','8 virages','3 features différentes'],['St4','10 virages','4 features différentes']],['Niveau','Virages','Features'])}</div>
- <div class="sec"><h3>Features</h3>${list(['<b>1. Body movements</b> : 3 mouvements différents, un par groupe spatial (haut, moyen, bas), répartis avec des pas entre eux. À l\'arrêt au début ou à la fin : non comptés.','<b>2. Choctaws</b> : 2, un horaire et un anti-horaire (avant vers arrière, ou fermé arrière vers avant), carres nettes.','<b>3. Cluster</b> : 3 virages différents sur un pied, confirmés (le trois compte pour le cluster).','<b>4. Virages sur les deux pieds</b> : répartis équitablement pied droit / pied gauche (loops et traveling : sens horaire = droit, anti-horaire = gauche).'])}</div>
- <div class="sec"><h3>Virages comptés</h3>${list(['Rocker, counter, bracket, traveling, loop. Chaque type compté <b>2 fois maximum</b>.','Le trois ne compte pas pour le niveau.','Non comptés : virages sautés, sur place, ou jambe libre posée.','Traveling : 2 rotations rapides, sinon trois.','1 seul saut d\'une rotation maximum ; un saut en plus = élément interdit (-1,0).','Le panel ne descend jamais sous le niveau Base.'])}</div>
- <div class="sec"><h3>Protocole</h3>${list(['TS : « start element », compte les virages par pied, annonce « cluster confirmed », appelle le niveau.','CTR : lance le chrono au « start element », vérifie virages et features, annonce « Time » au dépassement (fin de l\'évaluation).','AS : confirme « Choctaws confirmed » et « body movements confirmed ».'])}</div>`],
- ['choreo','Choreo',()=>`
- <div class="sec"><h3>Niveaux</h3>${tbl([['ChStB','Exigences de base, tracé libre, 30 s maximum'],['ChSt1','3 virages différents parmi bracket, rocker, counter, loop']],['Niveau','Exigence'])}</div>
- <div class="sec"><h3>Règles</h3>${list(['Chaque type de virage compté une seule fois ; au-delà du 3e, rien ne compte.','Virages présentés séparément, avec pas ou mouvements entre eux (pas en cluster).','Traveling : pas compté pour le niveau, utilisable comme mouvement chorégraphique.','Les 3 virages doivent être dans un élément original ou spectaculaire.'])}</div>`]
-];
-const TFAM={jumps:'jumps',spins:'spins',steps:null};
-
-const PEN={ref:[['Genou ou corps au sol plus d\'une fois ou plus de 5 s','1,0'],['Costume non conforme (avis des juges)','1,0'],['Durée hors tolérance','0,5 par 10 s entamées'],['Plus de 10 s entre le début de la musique et le 1er mouvement','0,5'],['Paroles inappropriées ou narration','1,0'],['Sortie de la surface ou contact avec la barrière','0,5'],['Entrée ou sortie de piste hors délai','0,5'],['Chutes 1 et 2','1,0 chacune'],['Chute 3 et suivantes','+0,3 (Tots, Mini) / +0,5 (Espoir à Senior) à chaque chute']],
- tp:[['Plus d\'un saut d\'une rotation, ou saut de plus d\'une rotation, dans le footwork','1,0'],['Élément obligatoire manquant (non tenté)','1,0'],['Élément interdit (ex. 2A en Espoir ou Mini, broken en Espoir)','1,0'],['Position obligatoire non tentée dans une pirouette','1,0']],
- falls:[[1,'1,0','1,0'],[2,'2,0','2,0'],[3,'3,3','3,5'],[4,'4,9','5,5'],[5,'6,8','8,0'],[6,'9,0','11,0']]};
-const GEN=['Éléments en trop : appelés mais étoilés (valeur 0), <b>pas de pénalité</b>.','Toute tentative occupe une case ; les éléments suivants en excès sont étoilés.','Genou ou corps au sol : 1 fois maximum, 5 s maximum.','Même position de pirouette (pied, carre, sens) : 2 fois maximum dans le programme.','Feuille de contenu : l\'heure de départ du footwork et le Lutz doivent y figurer.','En cas de doute réglementaire, le panel agit au bénéfice du patineur et du sport.','Échauffement : durée du programme + 2 min ; 6 patineurs max par groupe (Cadet à Senior), 8 pour les autres.','Après l\'échauffement, le 1er patineur a 1 min pour prendre la piste.'];
-
-const $=i=>document.getElementById(i);
-let st={spec:0,lvl:0,cat:'espoir',prog:'lp'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('juge-sel')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('juge-sel',JSON.stringify(st))}catch(e){}};
-const chip=(k,v,l,on,dis)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${l}</button>`;
-function list(a,cls){return `<ul class="${cls||''}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`}
-function tbl(rows,h){return `<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i===r.length-1&&h.length===2?' class="v"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-const stepsKey=()=>/Choreo/.test(D[st.cat][st.prog].fam.steps[0])?'choreo':'steps';
-
 function render(){
+ document.documentElement.lang=st.lang;
+ $('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
+ $('bGen').textContent=t(UI.gen);$('bComp').textContent=t(UI.comp);$('bPen').textContent=t(UI.pen);
  const ok=st.spec===0&&st.lvl===0;
- $('spec').innerHTML=SPECS.map((s,i)=>chip('spec',i,s,st.spec===i)).join('');
- $('lvl').innerHTML=LVLS.map((s,i)=>chip('lvl',i,s,st.lvl===i)).join('');
- $('cat').innerHTML=ok?CATS.map(([k,l])=>chip('cat',k,l,st.cat===k)).join(''):'';
+ $('spec').innerHTML=SPECS.map((s,i)=>chip('spec',i,t(s),st.spec===i)).join('');
+ $('lvl').innerHTML=LVLS.map((s,i)=>chip('lvl',i,t(s),st.lvl===i)).join('');
+ $('cat').innerHTML=ok?CATS.map(([k,l])=>chip('cat',k,t(l),st.cat===k)).join(''):'';
  const c=D[st.cat]||{};
  if(ok&&!c[st.prog])st.prog=c.lp?'lp':'sp';
- $('prog').innerHTML=ok?[['sp','Programme court'],['lp','Programme long']].map(([k,l])=>chip('prog',k,l,st.prog===k,!c[k])).join(''):'';
+ $('prog').innerHTML=ok?['sp','lp'].map(k=>chip('prog',k,t(UI[k]),st.prog===k,!c[k])).join(''):'';
  save();
- if(!ok){$('main').innerHTML=`<div class="soon"><h2>${SPECS[st.spec]} · ${LVLS[st.lvl]}</h2><p>Pas encore rempli. Seul Free Skating Elite/N1 est disponible pour l'instant.</p></div>`;return}
- const p=c[st.prog],cl=CATS.find(x=>x[0]===st.cat)[1];
- $('main').innerHTML=`<div class="top"><h2>${cl} · ${st.prog==='sp'?'Programme court':'Programme long'}</h2><span class="time">${p.time[0]} ${p.time[1]}</span></div>
- <div class="grid">${Object.keys(FAMN).map(f=>`<section class="fam"><h3>${FAMN[f]}</h3><ul>${p.fam[f].map(l=>`<li>${l}</li>`).join('')}</ul><div class="btns"><button class="open" data-q="${f==='steps'?stepsKey():f}">Juge · QOE</button><button class="open tp" data-t="${f==='steps'?stepsKey():f}">Panel · appel</button></div></section>`).join('')}</div>
- <p class="src">Source : ${SRC}, ${p.page}. Elite/N1 et international : catégories WS-ATC.</p>`;
+ if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
+ const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
+ $('main').innerHTML=`<div class="top"><h2>${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
+ <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><div class="btns"><button class="open j" data-q="${k}">${t(UI.judge)}</button><button class="open" data-t="${k}">${t(UI.panel)}</button></div></section>`}).join('')}</div>
+ <p class="src">${t(UI.src)}, ${p.page}</p>`;
 }
-function open(title,html){$('panel').innerHTML=`<div class="ph"><h2>${title}</h2><button class="x" id="close" aria-label="Fermer">×</button></div>${html}`;$('sheet').classList.add('on');$('panel').scrollTop=0;$('close').focus()}
-function close(){$('sheet').classList.remove('on')}
-const famOf=k=>k==='axel'||k==='lutz'||k==='combo'?'jumps':k==='choreo'?'steps':k;
-function tabs(arr,cur,attr){return `<div class="tabs">${arr.map(([k,n])=>`<button class="chip" ${attr}="${k}" aria-pressed="${k===cur}">${n}</button>`).join('')}</div>`}
-function qoe(k){
- const it=Q.find(x=>x[0]===k),d=it[2];
- open('Juge · QOE',tabs(Q,k,'data-q')+catNotes(famOf(k),st.cat,st.prog)+
- '<div class="sec"><h3>Échelle positive</h3><div class="scale"><div><b>0</b>base atteinte</div><div><b>+1</b>1 à 2 bullets</div><div><b>+2</b>3 à 4 bullets</div><div><b>+3</b>5 à 6 bullets</div></div></div>'+
- `<div class="sec"><h3>Erreurs : QOE imposé</h3>${tbl(d.must,['Erreur','QOE'])}</div>`+
- `<div class="sec"><h3>Erreurs : QOE à moduler</h3>${tbl(d.vary,['Erreur','QOE'])}</div>`+
- `<div class="sec"><h3>Bullets positifs · ${it[1]}</h3>${list(d.pos,'pos')}</div>`+
- (d.notes.length?`<div class="sec"><h3>À savoir</h3>${d.notes.map(n=>`<div class="note">${n}</div>`).join('')}</div>`:'')+`<p class="src">Source : ${SRC}, p. 11-12 et 24-27.</p>`)}
-function panel(k){
- const it=T.find(x=>x[0]===k);
- open('Panel · appel',tabs(T,k,'data-t')+catNotes(famOf(k),st.cat,st.prog)+it[2]()+`<p class="src">Source : ${SRC}, p. 10-23 et 40-53.</p>`)}
-function pen(){open('Pénalités',
- `<div class="note">Chaque pénalité est retirée de la somme contenu technique + composantes.</div>`+
- `<div class="sec"><h3>Juge arbitre</h3>${tbl(PEN.ref,['Faute','Pénalité'])}</div>`+
- `<div class="sec"><h3>Panel technique</h3>${tbl(PEN.tp,['Faute','Pénalité'])}</div>`+
- `<div class="sec"><h3>Total des chutes</h3><table><thead><tr><th>Chutes</th><th>Tots, Mini</th><th>Espoir à Senior</th></tr></thead><tbody>${PEN.falls.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</tbody></table></div>`+
- `<div class="sec"><h3>À savoir</h3>${['Élément obligatoire omis : -1,0 et le dernier élément du même groupe est étoilé.','Une tentative (même chutée) n\'est jamais un élément manquant.','Court : 2 combinées et pas de solo = 2e combinée étoilée + élément manquant.','Éléments en excès ou répétés : étoilés, jamais pénalisés.'].map(n=>`<div class="note">${n}</div>`).join('')}</div><p class="src">Source : ${SRC}, p. 28 et 53-55.</p>`)}
-function comp(){open('Composantes',
- `<div class="sec"><h3>Notation</h3>${list(['4 composantes : <b>Skating Skills, Transitions, Performance, Choreography</b>.','Note de 0,25 à 10, par pas de 0,25.','1er patineur : les juges s\'alignent à 0,50 maximum de la moyenne.'])}</div>`+
- `<div class="sec"><h3>Critères connus</h3>${tbl([['Transitions','Variété, difficulté, complexité, fluidité des enchaînements (team skating en couple). Liens entre éléments, entrées et sorties comprises.'],['Performance','Implication physique, émotionnelle et intellectuelle ; port, clarté du mouvement, style, personnalité, variété et contraste, projection ; unisson et équilibre en couple.']],['Composante','Critères'])}</div>`+
- `<div class="note">La grille détaillée des 4 composantes est dans l'Artistic Impression Manual de World Skate. Envoie-le moi pour compléter cette page.</div><p class="src">Source : General 2027, World Skate, p. 28 et glossaire.</p>`)}
-
+let cur=null;
+function open(title,html){$('panel').innerHTML=`<div class="ph"><h2>${title}</h2><div style="display:flex;gap:8px"><button class="x" id="lsw" style="font:600 15px Barlow">${L()?'FR':'EN'}</button><button class="x" id="close" aria-label="×">×</button></div></div>${html}`;$('sheet').classList.add('on');$('panel').scrollTop=0}
+function close(){$('sheet').classList.remove('on');cur=null}
+const famOf=k=>['axel','lutz','combo'].includes(k)?'jumps':k==='choreo'?'steps':k;
+const tabs=(arr,k,attr)=>`<div class="tabs">${arr.map(([id,n])=>`<button class="chip" ${attr}="${id}" aria-pressed="${id===k}">${t(n)}</button>`).join('')}</div>`;
+function qoe(k){cur=['q',k];const it=Q.find(x=>x[0]===k),d=it[2];
+ open(t(UI.judge),tabs(Q,k,'data-q')+catNotes(famOf(k))+sec(UI.must,rows(d.must))+sec(UI.vary,rows(d.vary))+sec(UI.scale,rows(QSC))+sec(UI.bul,blist(d.pos))+(d.notes.length?sec(UI.know,blist(d.notes)):'')+`<p class="src" style="margin-top:14px">${t(UI.src)}, p. 11-12, 24-27</p>`)}
+function panel(k){cur=['t',k];const it=T.find(x=>x[0]===k);
+ open(t(UI.panel),tabs(T,k,'data-t')+catNotes(famOf(k))+it[2].map(([h,ty,a])=>sec(h,ty==='rows'?rows(a):blist(a))).join('')+`<p class="src" style="margin-top:14px">${t(UI.src)}, p. 10-23, 40-53</p>`)}
+function pen(){cur=['p'];open(t(UI.pen),`<p class="note">${t(UI.penN)}</p>`+sec(UI.ref,rows(PEN.ref))+sec(UI.tp,rows(PEN.tp))+sec(UI.falls,rows(PEN.falls))+`<p class="note">${t(UI.fallsN)}</p>`)}
+function comp(){cur=['c'];open(t(UI.comp),sec(UI.comp,rows(COMP))+`<p class="note">${t(UI.compN)}</p>`)}
+function gen(){cur=['g'];open(t(UI.gen),sec(UI.gen,blist(GEN)))}
+function reopen(){if(!cur)return;const [a,k]=cur;({q:()=>qoe(k),t:()=>panel(k),p:pen,c:comp,g:gen})[a]()}
 document.addEventListener('click',e=>{
  if(e.target===$('sheet'))return close();
  const b=e.target.closest('button');if(!b)return;
  if(b.id==='close')return close();
+ if(b.id==='lsw'){st.lang=L()?'fr':'en';render();reopen();return}
+ if(b.id==='lfr'||b.id==='len'){st.lang=b.id==='len'?'en':'fr';render();reopen();return}
  if(b.dataset.k){const k=b.dataset.k;st[k]=k==='spec'||k==='lvl'?+b.dataset.v:b.dataset.v;render();return}
  if(b.dataset.q)return qoe(b.dataset.q);
  if(b.dataset.t)return panel(b.dataset.t);
  if(b.id==='bPen')return pen();
  if(b.id==='bComp')return comp();
- if(b.id==='bGen')return open('Règles générales · Free',list(GEN)+`<p class="src">Source : ${SRC}, p. 6-7.</p>`);
+ if(b.id==='bGen')return gen();
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
-
-</body>
-</html>
+</body></html>
