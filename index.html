@@ -198,6 +198,55 @@ const LP3={time:['4:00','±10 s'],page:'p. 8',fam:{
 D.youth={sp:{...SP_JS,time:['2:30','±5 s'],fam:{...SP_JS.fam,spins:[...SP_JS.fam.spins,NOBROKEN],steps:[['<b>1 footwork</b>, niveau 4 max, 40 s max','<b>1 footwork</b>, max level 4, max 40 s']]}},lp:{...LP3,fam:{...LP3.fam,spins:[...LP3.fam.spins,NOBROKEN]}}};
 D.junior={sp:SP_JS,lp:LP3};D.senior={sp:SP_JS,lp:LP3};
 
+/* ===== N2 (promotional intermediate) et N3 (promotional basic) : Basic & Intermediate 2027 ===== */
+const J1=['W','1T','1S','1Lo','1F','1Lz','1Th'],SU=['Upright','Sit'],FT=[['Trois int.','Inside three'],['Trois ext.','Outside three'],['Mohawk ouvert','Open mohawk'],'Traveling'];
+const FW_L1=['Niveau 1 : trois int., trois ext., mohawk ouvert, traveling (1 horaire et 1 anti-horaire permis, un seul compte)','Level 1: inside three, outside three, open mohawk, traveling (one clockwise and one anticlockwise allowed, only one counted)'];
+const FW_GEN=[['Rocker','Counter','Bracket','Loop','Traveling','Choctaw',['Trois (cluster)','Three (cluster)']],[['Saut > 1 rot.','Jump > 1 rot.']]];
+const SAME3=['Même saut d\'une rotation <b>3 fois max</b>','The same one-rotation jump <b>max 3 times</b>'];
+const AXD2=['Axel et doubles <b>2 fois max</b> (si 2 fois, 1 en combo)','Axel and doubles <b>max twice</b> (if twice, one in combo)'];
+const AX2=['Axel <b>2 fois max</b> (si 2 fois, 1 en combo)','Axel <b>max twice</b> (if twice, one in combo)'];
+const SPI4=[['<b>2 pirouettes max</b>, toutes différentes','<b>Max 2 spins</b>, all different'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['Si 2 combinées : une de 4 positions max, une de 3 max','If 2 combos: one max 4 positions, one max 3'],['<b>Camel obligatoire</b>, toute carre (solo ou en combinée)','<b>Camel mandatory</b>, any edge (solo or in combo)']];
+const D2={
+ mini:{lp:{time:['2:15','±10 s'],page:'p. 9',fam:{
+  jumps:[['<b>10 sauts max</b>, Waltz jump compris','<b>Max 10 jumps</b>, Waltz jump included'],['Seulement sauts d\'une rotation et <b>Axel</b>','Only one-rotation jumps and <b>Axel</b>'],['<b>2 combos max</b> : une de 4 sauts max, l\'autre de 2 max','<b>Max 2 combos</b>: one max 4 jumps, the other max 2'],['<b>Toe loop simple obligatoire</b> (solo ou combo)','<b>Single toe loop mandatory</b> (solo or combo)'],['Même saut <b>3 fois max</b>','The same jump <b>max 3 times</b>'],['!Doubles','!Doubles']],
+  spins:[['<b>2 pirouettes max</b>','<b>Max 2 spins</b>'],['<b>1 combinée avec sit</b>, 3 positions max','<b>1 combination with a sit</b>, max 3 positions'],['Seulement <b>upright</b> et <b>sit</b> (solo ou combinée)','<b>Only upright and sit</b> (solo or combo)'],['!Biellmann','!Biellmann']],
+  steps:[['<b>1 footwork</b>, niveau 1 max, 30 s max','<b>1 footwork</b>, max level 1, max 30 s'],FW_L1]},
+  ok:{jumps:[[...J1,'1A'],[['Doubles','Doubles']]],spins:[SU,['Camel','Heel','Inverted','Broken','Biellmann']],steps:[FT,[]]}}},
+ espoir:{lp:{time:['2:45','±10 s'],page:'p. 8',fam:{
+  jumps:[['<b>12 sauts max</b> d\'une rotation','<b>Max 12 one-rotation jumps</b>'],['Axel, 2T et 2S autorisés','Axel, double toe loop and double salchow allowed'],['<b>2 combos max</b>, 4 sauts max','<b>Max 2 combos</b>, max 4 jumps'],['<b>Axel obligatoire</b> (solo ou combo)','<b>Axel mandatory</b> (solo or combo)'],['<b>Toe loop obligatoire</b>, simple ou double','<b>Toe loop mandatory</b>, single or double'],AXD2,SAME3],
+  spins:[...SPI4,['!Broken, heel, inverted','!Broken, heel, inverted']],
+  steps:[['<b>1 footwork</b>, niveau 1 max, 30 s max','<b>1 footwork</b>, max level 1, max 30 s']]},
+  ok:{jumps:[[...J1,'1A','2T','2S'],['2Lo','2F','2Lz','2A',['Triples','Triples']]],spins:[[...SU,'Camel'],['Heel','Inverted','Broken']],steps:FW_GEN}}},
+ cadet:{lp:{time:['2:45','±10 s'],page:'p. 7',fam:{
+  jumps:[['<b>12 sauts max</b> d\'une rotation','<b>Max 12 one-rotation jumps</b>'],['Difficulté max : <b>doubles</b> et <b>Axel simple</b>, sauf double loop','Max difficulty: <b>doubles</b> and <b>single Axel</b>, except double loop'],['<b>2 combos max</b>, 4 sauts max','<b>Max 2 combos</b>, max 4 jumps'],['<b>Axel obligatoire</b> (solo ou combo)','<b>Axel mandatory</b> (solo or combo)'],['<b>Toe loop obligatoire</b>, simple ou double','<b>Toe loop mandatory</b>, single or double'],AXD2,SAME3,['!2Lo, 2A et triples','!Double loop, double Axel and triples']],
+  spins:[...SPI4,['!Broken, heel, inverted','!Broken, heel, inverted']],
+  steps:[['<b>1 footwork</b>, niveau 2 max, 30 s max','<b>1 footwork</b>, max level 2, max 30 s']]},
+  ok:{jumps:[[...J1,'1A','2T','2S','2F','2Lz','2Th'],['2Lo','2A',['Triples','Triples']]],spins:[[...SU,'Camel'],['Heel','Inverted','Broken']],steps:FW_GEN}}}};
+const LPI={time:['3:00','±10 s'],page:'p. 6',fam:{
+  jumps:[['<b>8 sauts max</b> hors liaisons d\'une rotation','<b>Max 8 jumps</b> excluding one-rotation connecting jumps'],['<b>2 combos max</b>, 4 sauts max liaisons comprises','<b>Max 2 combos</b>, max 4 jumps including connecting jumps'],['<b>Axel simple obligatoire</b> (solo ou combo)','<b>Single Axel mandatory</b> (solo or combo)'],['<b>Loop obligatoire</b>, simple ou double','<b>Loop mandatory</b>, single or double'],AXD2,SAME3,['!2A et triples','!Double Axel and triples']],
+  spins:[['<b>2 pirouettes max</b>','<b>Max 2 spins</b>'],['<b>1 combinée avec sit</b>, 4 positions max','<b>1 combination with a sit</b>, max 4 positions'],['Si 2 combinées : 4 et 3 positions max, différentes','If 2 combos: max 4 and max 3 positions, different'],['<b>Camel obligatoire</b>, toute carre (solo ou en combinée)','<b>Camel mandatory</b>, any edge (solo or in combo)'],['!Broken, inverted','!Broken, inverted']],
+  steps:[['<b>1 footwork</b>, niveau 3 max, 30 s max','<b>1 footwork</b>, max level 3, max 30 s']]},
+  ok:{jumps:[[...J1,'1A',['Doubles','Doubles']],['2A',['Triples','Triples']]],spins:[[...SU,'Camel','Heel'],['Inverted','Broken']],steps:FW_GEN}};
+D2.youth={lp:LPI};D2.junior={lp:LPI};D2.senior={lp:LPI};
+const D3={
+ espoir:{lp:{time:['2:15','±10 s'],page:'p. 7-8',fam:{
+  jumps:[['<b>10 sauts max</b>, Waltz jump compris','<b>Max 10 jumps</b>, Waltz jump included'],['Seulement sauts d\'une rotation et <b>Axel</b>','Only one-rotation jumps and <b>Axel</b>'],['<b>2 combos max</b> : une de 4 sauts max, l\'autre de 2 max','<b>Max 2 combos</b>: one max 4 jumps, the other max 2'],['<b>Toe loop simple obligatoire</b> (solo ou combo)','<b>Single toe loop mandatory</b> (solo or combo)'],AX2,SAME3,['!Doubles','!Doubles']],
+  spins:[['<b>2 pirouettes max</b>','<b>Max 2 spins</b>'],['<b>1 combinée avec sit</b>, 3 positions max','<b>1 combination with a sit</b>, max 3 positions'],['<b>1 pirouette solo</b>','<b>1 solo spin</b>'],['Seulement <b>upright</b> et <b>sit</b>','<b>Only upright and sit</b> positions'],['Même pirouette (position, pied, carre) <b>2 fois max</b>','Same spin (position, foot, edge) <b>max twice</b>']],
+  steps:[['<b>1 footwork</b>, niveau 1 max, 30 s max','<b>1 footwork</b>, max level 1, max 30 s'],FW_L1]},
+  ok:{jumps:[[...J1,'1A'],[['Doubles','Doubles']]],spins:[SU,['Camel','Heel','Inverted','Broken']],steps:[FT,[]]}}},
+ cadet:{lp:{time:['2:15','±10 s'],page:'p. 6-7',fam:{
+  jumps:[['<b>12 sauts max</b>, Waltz jump compris','<b>Max 12 jumps</b>, Waltz jump included'],['Seulement sauts d\'une rotation et <b>Axel</b>','Only one-rotation jumps and <b>Axel</b>'],['<b>2 combos max</b>, 4 sauts max','<b>Max 2 combos</b>, max 4 jumps'],['<b>Loop simple obligatoire</b> (solo ou combo)','<b>Single loop mandatory</b> (solo or combo)'],AX2,SAME3,['!Doubles','!Doubles']],
+  spins:[['<b>2 pirouettes max</b>','<b>Max 2 spins</b>'],['<b>1 combinée avec sit</b>, 3 positions max','<b>1 combination with a sit</b>, max 3 positions'],['<b>1 pirouette solo</b>','<b>1 solo spin</b>'],['Seulement <b>upright</b> et <b>sit</b>','<b>Only upright and sit</b> positions']],
+  steps:[['<b>1 footwork</b>, niveau 1 max, 30 s max','<b>1 footwork</b>, max level 1, max 30 s']]},
+  ok:{jumps:[[...J1,'1A'],[['Doubles','Doubles']]],spins:[SU,['Camel','Heel','Inverted','Broken']],steps:FW_GEN}}}};
+const LPB={time:['2:30','±10 s'],page:'p. 5-6',fam:{
+  jumps:[['<b>12 sauts max</b> d\'une rotation','<b>Max 12 one-rotation jumps</b>'],['Axel, 2T et 2S autorisés','Axel, double toe loop and double salchow allowed'],['<b>2 combos max</b>, 4 sauts max','<b>Max 2 combos</b>, max 4 jumps'],['<b>Loop simple obligatoire</b> (solo ou combo)','<b>Single loop mandatory</b> (solo or combo)'],AXD2,SAME3],
+  spins:[['<b>2 pirouettes</b> obligatoires','<b>2 spins</b> must be performed'],['<b>1 combinée avec sit</b>, 3 positions max','<b>1 combination with a sit</b>, max 3 positions'],['<b>1 camel solo</b>','<b>1 solo camel spin</b>'],['Seulement <b>camel</b>, <b>upright</b> et <b>sit</b>','<b>Only camel, upright and sit</b> positions']],
+  steps:[['<b>1 footwork</b>, niveau 2 max, 30 s max','<b>1 footwork</b>, max level 2, max 30 s']]},
+  ok:{jumps:[[...J1,'1A','2T','2S'],['2Lo','2F','2Lz','2A',['Triples','Triples']]],spins:[[...SU,'Camel'],['Heel','Inverted','Broken']],steps:FW_GEN}};
+D3.youth={lp:LPB};D3.junior={lp:LPB};D3.senior={lp:LPB};
+const DL=[D,D2,D3];const curD=()=>DL[st.lvl]||{};
+
 /* rangées : [texte fr, texte en, valeur fr, valeur en?] */
 const R=(f,e,v,ve)=>[f,e,v,ve??v];
 const QSC=[R('Base atteinte','Basic characteristics','0'),R('1 à 2 bullets','1–2 features','+1'),R('3 à 4 bullets','3–4 features','+2'),R('5 à 6 bullets','5–6 features','+3')];
@@ -276,7 +325,7 @@ const UI={allow:['Éléments autorisés','Allowed elements'],sps:['Court','Short
  fam:{jumps:['Sauts','Jumps'],spins:['Pirouettes','Spins'],steps:['Footwork / Choreo','Footwork / Choreo']},no:['INTERDIT','NOT ALLOWED'],
  scale:['Échelle positive','Positive scale'],must:['QOE imposé','Mandatory QOE'],vary:['QOE à moduler','Variable QOE'],bul:['Bullets positifs','Positive bullets'],know:['Bon à savoir','Good to know'],
  soon:['Pas encore disponible','Not available yet'],soonT:['Seul Free Skating Elite/N1 est rempli pour l\'instant.','Only Free Skating Elite/N1 is filled in for now.'],
- src:['Source : Free 2027, World Skate','Source: Free 2027, World Skate'],ref:['Juge arbitre','Referee'],tp:['Panel technique','Technical panel'],falls:['Total des chutes','Total for falls'],fallsN:['* Tots et Mini','* Tots and Mini'],
+ src:['Source : Free 2027, World Skate','Source: Free 2027, World Skate'],srcP:['Source : World Skate Basic & Intermediate 2027 · FFRS N2 = intermediate, N3 = basic','Source: World Skate Basic & Intermediate 2027 · FFRS N2 = intermediate, N3 = basic'],cNoFac:['non précisé','not specified'],ref:['Juge arbitre','Referee'],tp:['Panel technique','Technical panel'],falls:['Total des chutes','Total for falls'],fallsN:['* Tots et Mini','* Tots and Mini'],
  penN:['Retiré de la somme technique + composantes. Élément manquant : dernier élément du groupe étoilé. Une tentative n\'est jamais un élément manquant.','Deducted from technical + components. Missing element: last element of that group starred. An attempt is never a missing element.'],
  compN:['Par pas de 0,25 (minimum 0,25). Après le 1er patineur, chaque juge s\'aligne à 0,50 max de la moyenne.','In 0.25 increments (minimum 0.25). After the first skater, judges adjust within 0.50 of the average.'],
  cScale:['Note max','Maximum score'],cMax:['note max par composante','max per component'],cFac:['Facteurs','Factors'],cFacNow:['Facteur','Factor'],cW:['Dames','Ladies'],cM:['Hommes','Men'],
@@ -298,10 +347,16 @@ const cls=v=>/^[+]/.test(v)?'pos':/^-[0-9]/.test(v)?'neg':'';
 const rows=a=>`<div class="rows">${a.map(r=>{const v=L()?r[3]:r[2];return `<div class="r"><span>${L()?r[1]:r[0]}</span><em class="${cls(v)}">${v}</em></div>`}).join('')}</div>`;
 const blist=a=>`<ul class="blist">${a.map(x=>`<li>${t(x)}</li>`).join('')}</ul>`;
 let secN=0;const sec=(h,body)=>`<div class="sec" id="s${secN++}"><h3>${t(h)}</h3>${body}</div>`;
-const stepsKey=()=>/Choreo/.test(D[st.cat][st.prog].fam.steps[0][1])?'choreo':'steps';
+const stepsKey=()=>/Choreo/.test(curD()[st.cat][st.prog].fam.steps[0][1])?'choreo':'steps';
 
 function catNotes(f){
  const c=st.cat,pr=st.prog,n=[],big=BIG.includes(c);
+ if(st.lvl>0){
+  if(f==='spins')n.push(['Sit obligatoire non confirmée : sans valeur ; si 2 positions de la combinée sont confirmées, toute la combinée à <b>50 %</b>.','Mandatory sit not confirmed: no value; if two positions of the combo are confirmed, the whole combo gets <b>50%</b>.'],['Même pirouette (position, pied, carre) <b>2 fois max</b>.','The same spin (base position, foot, edge) <b>max twice</b>.']);
+  if(f==='steps')n.push([curD()[c][pr].fam.steps[0][0],curD()[c][pr].fam.steps[0][1]]);
+  if(f==='jumps')n.push(['Pour le reste : règles World Skate de la discipline (Elite/N1).','Otherwise: World Skate rules of the discipline (as Elite/N1).']);
+  return n.length?`<div class="cat">${n.map(x=>`<div>${t(x)}</div>`).join('')}</div>`:'';
+ }
  if(f==='jumps'){
   if(c==='tots'||c==='mini')n.push(['Tous les sauts de la combo sont appelés ; les liaisons ont une valeur.','All jumps in the combo are called; connecting jumps have value.']);
   if(c==='espoir')n.push(['Saut simple en 1re ou dernière place de combo : appelé, crédité, compté. Au milieu : NJ.','Single jump first or last in combo: called, credited, counted. In the middle: NJ.']);
@@ -316,7 +371,7 @@ function catNotes(f){
   if(c!=='tots')n.push(['Pieds différents (DF) : +20 % sur la combinée la plus difficile.','Different feet (DF): +20% on the harder combo.']);
  }
  if(f==='steps'){
-  n.push([D[c][pr].fam.steps[0][0],D[c][pr].fam.steps[0][1]]);
+  n.push([curD()[c][pr].fam.steps[0][0],curD()[c][pr].fam.steps[0][1]]);
   if(c==='tots')n.push(['Niveau 1 : trois int., trois ext., mohawk ouvert, traveling confirmés. Aucune feature exigée.','Level 1: inside three, outside three, open mohawk, traveling confirmed. No features required.']);
  }
  return n.length?`<div class="cat">${n.map(x=>{const s=t(x);return s[0]==='!'?`<div class="no">${s.slice(1)}</div>`:`<div>${s}</div>`}).join('')}</div>`:'';
@@ -334,7 +389,7 @@ function qoeBlock(k){
 }
 /* Éléments autorisés par catégorie : [autorisés, interdits] */
 function allowed(f,c,pr){
- const J1=['W','1T','1S','1Lo','1F','1Lz','1Th'];
+ const lp=curD()[c]?.[pr];if(st.lvl>0&&lp?.ok)return lp.ok[f];
  if(f==='jumps'){
   if(c==='tots')return [J1,[]];
   if(c==='mini')return [[...J1.slice(1),'1A','2T','2S'],['2A']];
@@ -366,21 +421,22 @@ function render(){
  document.documentElement.lang=st.lang;
  $('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
  $('bGen').textContent=t(UI.gen);$('bComp').textContent=t(UI.comp);$('bPen').textContent=t(UI.pen);
- const ok=st.spec===0&&st.lvl===0;
+ const ok=st.spec===0&&st.lvl<3,DD=curD();
+ if(ok&&!DD[st.cat])st.cat=CATS.map(x=>x[0]).find(k=>DD[k]);
  const opt=(v,l,on,dis)=>`<option value="${v}" ${on?'selected':''} ${dis?'disabled':''}>${l}</option>`;
  $('spec').innerHTML=SPECS.map((s,i)=>opt(i,t(s),st.spec===i)).join('');
  $('lvl').innerHTML=LVLS.map((s,i)=>opt(i,t(s),st.lvl===i)).join('');
- $('cat').innerHTML=CATS.map(([k,l])=>opt(k,t(l),st.cat===k)).join('');$('cat').disabled=!ok;
- const c=D[st.cat]||{};
+ $('cat').innerHTML=CATS.map(([k,l])=>opt(k,t(l),st.cat===k,ok&&!DD[k])).join('');$('cat').disabled=!ok;
+ const c=DD[st.cat]||{};
  if(ok&&!c[st.prog])st.prog=c.lp?'lp':'sp';
  $('prog').innerHTML=['sp','lp'].map(k=>opt(k,t(UI[k+'s']),st.prog===k,!c[k])).join('');$('prog').disabled=!ok;
  save();
  if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
  const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
- $('main').innerHTML=`<div class="top"><h2>${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
+ $('main').innerHTML=`<div class="top"><h2>${st.lvl?t(LVLS[st.lvl])+' · ':''}${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
  <nav class="jump">${Object.keys(UI.fam).map(f=>`<button data-go="c-${f}">${t(UI.fam[f]).split(" /")[0]}</button>`).join('')}</nav>
  <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col" id="c-${f}"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${allowBlock(f)}${qoeBlock(k)}</div>`}).join('')}</div>
- <p class="src">${t(UI.src)}, ${p.page}</p>`;
+ <p class="src">${st.lvl?t(UI.srcP):t(UI.src)}, ${p.page}</p>`;
 }
 let cur=null;
 function open(title,html){$('panel').innerHTML=`<div class="ph"><h2>${title}</h2><div style="display:flex;gap:8px"><button class="x" id="lsw" style="font:600 15px Barlow">${L()?'FR':'EN'}</button><button class="x" id="close" aria-label="×">×</button></div></div>${html}`;$('sheet').classList.add('on');$('panel').scrollTop=0}
@@ -429,8 +485,8 @@ const CC=[
  [['Responsabilité partagée : rôles, pas et mouvements égaux.','Shared responsibility: equal roles, steps and movements.'],['Formations efficaces, créatives et adaptées.','Effective, creative and suitable team formations.']],
  [['10','Large palette de mouvements ingénieux inspirés du thème, usage ingénieux de la musique et de l\'espace, tracé très complexe, très original.','Wide range of clever moves inspired by the theme, ingenious use of music and space, very intricate pattern, very original.'],['9','Mouvements intéressants qui développent le thème, excellent usage de la musique et de l\'espace, tracé très complexe.','Interesting moves that develop the theme, excellent use of music, space and symmetry, very intricate pattern.'],['8','Mouvements liés au thème, bonne caractérisation musicale, variations de tracé difficiles.','Interesting moves related to the theme, good music characterization, difficult pattern variations.'],['7','Mouvements liés au thème avec effort, bonnes variations de tracé.','Moves related to the theme with effort, good variations in pattern.'],['6','Mouvements liés au thème, caractérisation musicale lâche.','Good moves related to the theme, loose music characterization.'],['5','Quelques séquences sur la musique, programme concentré sur une zone, pas de caractérisation musicale.','Some sequences fit the music, program concentrated in certain parts, no music characterization.'],['4','Quelques groupes isolés sur la musique, éléments mal placés, pas de construction.','A few isolated groups fit the music, elements not placed effectively, no construction.'],['3','Beaucoup de mouvements hors musique, pas de construction.','Many movements don\'t fit the music, no construction.'],['2','Manque de cohérence, placement illogique des éléments.','Lack of coherence, illogical placement of elements.'],['1','Mouvements hors musique, tracé facile et circulaire.','Moves don\'t fit the music, easy circular pattern.']]]];
 const CBODY=[['Feature : trois mouvements différents, un dans chaque espace : HAUT, MOYEN, BAS.','Feature: three different movements, one in each personal space: HIGH, MEDIUM, LOW.'],['Tête, buste ou jambes hors de la position debout normale ; le centre quitte l\'équilibre centré et change nettement la répartition du poids.','Head, torso or legs outside the normal upright position; the core leaves the centred balance and significantly shifts weight over the skates.'],['Haut : position Y, high kick, Biellmann, buste latéral jambe haute.','High: Y position, high leg kick, Biellmann, lateral body with leg high.'],['Moyen : positions arabesque, inversées, lateral ring, Ina Bauer, spread eagle ou fente buste incliné.','Mid: camel, inverted positions, lateral ring, Ina Bauer, spread eagle or lunge with body inclined.'],['Bas : position assise, shoot the duck, hackenmond.','Low: sit position, shoot the duck, hackenmond.'],['Illusion, Charlotte : comptées en haut ou en bas, au choix le plus favorable au patineur.','Illusion, Charlotte: counted as high or low, whichever favours the skater.'],['Free : footwork sequence et choreo.','Free skating: footwork sequence and choreo.']];
-function comp(){cur=['c'];secN=0;const c=st.cat,mx=CMAX[c],cn=t(CATS.find(x=>x[0]===c)[1]),f=CFAC.find(x=>x[0]===c),pr=st.prog==='sp'?0:1,fv=v=>L()?v.replace(',','.'):v,num=v=>L()?v:v.replace('.',',');
- const top=`<div class="rows"><div class="r"><span><b>${cn}</b> · ${t(UI.cMax)}</span><em>${num(mx.toFixed(1))}</em></div><div class="r"><span>${t(UI.cFacNow)} · ${t(pr?UI.lps:UI.sps)} (${t(UI.cW)} / ${t(UI.cM)})</span><em>${fv(f[1+pr])} / ${fv(f[3+pr])}</em></div></div>`;
+function comp(){cur=['c'];secN=0;const c=st.cat,mx=st.lvl>0&&st.lvl<3?5:CMAX[c],cn=t(CATS.find(x=>x[0]===c)[1]),f=CFAC.find(x=>x[0]===c),pr=st.prog==='sp'?0:1,fv=v=>L()?v.replace(',','.'):v,num=v=>L()?v:v.replace('.',',');
+ const top=`<div class="rows"><div class="r"><span><b>${st.lvl>0&&st.lvl<3?t(LVLS[st.lvl])+' ':''}${cn}</b> · ${t(UI.cMax)}</span><em>${num(mx.toFixed(1))}</em></div><div class="r"><span>${t(UI.cFacNow)} · ${t(pr?UI.lps:UI.sps)} (${t(UI.cW)} / ${t(UI.cM)})</span><em>${st.lvl>0&&st.lvl<3?t(UI.cNoFac):fv(f[1+pr])+' / '+fv(f[3+pr])}</em></div></div>`;
  const tab=`<table class="ctab"><thead><tr><th>${t(UI.cLvl)}</th><th>%</th><th>${t(UI.cMark)}</th></tr></thead><tbody>${CPCT.slice().reverse().map(([fr,en,p])=>{const m=p/10;return `<tr class="${m>mx?'over':''}"><td>${L()?en:fr}</td><td>${p} %</td><td><b>${p?num(m.toFixed(1)):num('0.25')}</b></td></tr>`}).join('')}</tbody></table>`;
  const crit=CC.map(([h,,cr])=>`<div class="ccr"><b>${t(h)}</b><span>${cr.filter(([g])=>!/sins|péchés/.test(g[1]+g[0])).map(([g])=>t(g)).join(' · ')} · <i>${h[1]==='Performance'?'team commitment':'team skating'}</i></span></div>`).join('');
  const det=CC.map(([h,def,cr,team])=>`<h4>${t(h)}</h4><p class="note">${t(def)}</p>${cr.map(([g,a])=>`<h5>${t(g)}</h5>${blist(a)}`).join('')}<h5>${t(UI.cTeam)}</h5>${blist(team)}`).join('')+`<h4>${t(UI.cBody)}</h4>${blist(CBODY)}`;
