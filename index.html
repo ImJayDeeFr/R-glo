@@ -70,8 +70,8 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .qb .sc{font-size:15px;color:var(--mute);margin:6px 0}
 .qb .sc b{color:var(--acc)}
 .qb .blist{background:none}.qb .blist li{padding:7px 0}
-.grid{grid-template-rows:auto auto}
-.col{grid-row:span 2;display:grid;grid-template-rows:subgrid;gap:10px}
+.grid{grid-template-rows:auto auto auto}
+.col{grid-row:span 3;display:grid;grid-template-rows:subgrid;gap:10px}
 .fam .open{margin-top:auto}
 .qb{align-self:start}
 .qb h5,.sec h5{font:600 15px Barlow,sans-serif;color:var(--amb);margin:12px 0 4px;text-transform:none}
@@ -79,6 +79,11 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .panel .sec{scroll-margin-top:128px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .toc a{font-size:14px;color:var(--ink);background:var(--card);border-radius:14px;padding:5px 11px;text-decoration:none}
+.ab{background:var(--card);border-radius:16px;padding:12px 14px}
+.ab h4{font:700 19px "Barlow Condensed",sans-serif;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
+.chips span{white-space:nowrap;font:600 15px Barlow,sans-serif;padding:4px 10px;border-radius:8px;background:#123c38;color:#99f6e4}
+.chips span.x{background:#3b1d22;color:var(--no);text-decoration:line-through}
 .src{font-size:13px;color:var(--mute);margin:0}
 .soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
 .soon h2{color:var(--ink);margin-bottom:8px}
@@ -240,7 +245,7 @@ const PEN={ref:[R('Genou au sol > 1 fois ou > 5 s','Kneeling > once or > 5 s','1
 const GEN=[['Éléments en trop : étoilés (0), <b>sans pénalité</b>.','Elements in excess: starred (0), <b>not penalized</b>.'],['Toute tentative occupe une case.','All attempts occupy a box.'],['Genou ou corps au sol : 1 fois, 5 s max.','Kneeling or lying: once, max 5 s.'],['Même position de pirouette : 2 fois max.','Same spin position: max twice.'],['Feuille de contenu : heure du footwork et Lutz obligatoires.','Content sheet: footwork start time and Lutz mandatory.'],['En cas de doute : au bénéfice du patineur.','In case of doubt: in favour of the skater.'],['Échauffement : durée + 2 min ; 6 patineurs max (Cadet+), 8 sinon.','Warm-up: program time + 2 min; max 6 skaters (Cadet+), 8 otherwise.']];
 const COMP=[R('Skating Skills','Skating Skills','0,25–10','0.25–10'),R('Transitions','Transitions','0,25–10','0.25–10'),R('Performance','Performance','0,25–10','0.25–10'),R('Choreography','Choreography','0,25–10','0.25–10')];
 /* ===== LOGIQUE ===== */
-const UI={sps:['Court','Short'],lps:['Long','Long'],sp:['Programme court','Short program'],lp:['Programme long','Long program'],judge:['Juge · QOE','Judge · QOE'],panel:['Panel · appel','Panel · calls'],gen:['Général','General'],comp:['Composantes','Components'],pen:['Pénalités','Penalties'],
+const UI={allow:['Éléments autorisés','Allowed elements'],sps:['Court','Short'],lps:['Long','Long'],sp:['Programme court','Short program'],lp:['Programme long','Long program'],judge:['Juge · QOE','Judge · QOE'],panel:['Panel · appel','Panel · calls'],gen:['Général','General'],comp:['Composantes','Components'],pen:['Pénalités','Penalties'],
  fam:{jumps:['Sauts','Jumps'],spins:['Pirouettes','Spins'],steps:['Footwork / Choreo','Footwork / Choreo']},no:['INTERDIT','NOT ALLOWED'],
  scale:['Échelle positive','Positive scale'],must:['QOE imposé','Mandatory QOE'],vary:['QOE à moduler','Variable QOE'],bul:['Bullets positifs','Positive bullets'],know:['Bon à savoir','Good to know'],
  soon:['Pas encore disponible','Not available yet'],soonT:['Seul Free Skating Elite/N1 est rempli pour l\'instant.','Only Free Skating Elite/N1 is filled in for now.'],
@@ -293,6 +298,32 @@ function qoeBlock(k){
  <details><summary>${t(UI.bul)} · +1 / +2 / +3</summary><p class="sc">${QSC.map(r=>`<b>${r[2]}</b> ${L()?r[1]:r[0]}`).join(' · ')}</p>${blist(d.pos)}</details>
  ${ng.length?`<details><summary>${t(UI.know)}</summary>${ng.map(([h,a])=>`<h5>${t(h)}</h5>${blist(a)}`).join('')}</details>`:''}</section>`;
 }
+/* Éléments autorisés par catégorie : [autorisés, interdits] */
+function allowed(f,c,pr){
+ const J1=['W','1T','1S','1Lo','1F','1Lz','1Th'];
+ if(f==='jumps'){
+  if(c==='tots')return [J1,[]];
+  if(c==='mini')return [[...J1.slice(1),'1A','2T','2S'],['2A']];
+  if(c==='espoir')return [[...J1.slice(1),'1A','2T','2S','2Lo','2F','2Lz'],['2A',['Triples','Triples']]];
+  return [[['Simples','Singles'],'1A','2A',['Doubles','Doubles'],['Triples','Triples']],[]];
+ }
+ if(f==='spins'){
+  const U='Upright',S='Sit',C='Camel',H='Heel',I='Inverted',B='Broken';
+  if(c==='tots')return [[U,S],[C,H,I,B,'Biellmann']];
+  if(c==='mini')return [[U,S,C],[H,I,B]];
+  if(c==='espoir')return pr==='sp'?[[['Combo : Sit + Camel','Combo: Sit + Camel'],['Solo : Camel','Solo: Camel']],[B]]:[[U,S,C,H,I],[B]];
+  if(c==='cadet'||c==='youth')return [[U,S,C,H,I],[B]];
+  return [[U,S,C,H,I,['Broken (2 max)','Broken (max 2)']],[]];
+ }
+ const k=stepsKey();
+ if(c==='tots')return [[['Trois int.','Inside three'],['Trois ext.','Outside three'],['Mohawk ouvert','Open mohawk'],'Traveling'],[]];
+ if(k==='choreo')return [['Bracket','Rocker','Counter','Loop'],[['Traveling (pas pour le niveau)','Traveling (not for level)']]];
+ return [['Rocker','Counter','Bracket','Loop','Traveling','Choctaw',['Trois (cluster)','Three (cluster)']],[['Saut > 1 rot.','Jump > 1 rot.']]];
+}
+function allowBlock(f){
+ const [ok,no]=allowed(f,st.cat,st.prog);
+ return `<section class="ab"><h4>${t(UI.allow)}</h4><div class="chips">${ok.map(x=>`<span>${t(x)}</span>`).join('')}${no.map(x=>`<span class="x">${t(x)}</span>`).join('')}</div></section>`;
+}
 function render(){
  document.documentElement.lang=st.lang;
  $('lfr').setAttribute('aria-pressed',st.lang==='fr');$('len').setAttribute('aria-pressed',st.lang==='en');
@@ -309,7 +340,7 @@ function render(){
  if(!ok){$('main').innerHTML=`<div class="soon"><h2>${t(UI.soon)}</h2><p>${t(UI.soonT)}</p></div>`;return}
  const p=c[st.prog],cl=t(CATS.find(x=>x[0]===st.cat)[1]);
  $('main').innerHTML=`<div class="top"><h2>${cl} · ${t(UI[st.prog])}</h2><div class="time">${p.time[0]}<small>${p.time[1]}</small></div></div>
- <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${qoeBlock(k)}</div>`}).join('')}</div>
+ <div class="grid">${Object.keys(UI.fam).map(f=>{const k=f==='steps'?stepsKey():f;return `<div class="col"><section class="fam"><h3>${t(UI.fam[f])}</h3><ul class="items">${p.fam[f].map(item).join('')}</ul><button class="open" data-t="${k}">${t(UI.panel)}</button></section>${allowBlock(f)}${qoeBlock(k)}</div>`}).join('')}</div>
  <p class="src">${t(UI.src)}, ${p.page}</p>`;
 }
 let cur=null;
