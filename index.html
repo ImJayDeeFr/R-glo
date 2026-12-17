@@ -83,7 +83,7 @@ main{max-width:1240px;margin:0 auto;padding:10px 16px 100px;display:grid;gap:14p
 .ab h4{font:700 19px "Barlow Condensed",sans-serif;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 .chips span{white-space:nowrap;font:600 15px Barlow,sans-serif;padding:4px 10px;border-radius:8px;background:#123c38;color:#99f6e4}
-.chips span.x{background:#3b1d22;color:var(--no);text-decoration:line-through}
+.chips span.nx{background:#3b1d22;color:var(--no);text-decoration:line-through}
 .src{font-size:13px;color:var(--mute);margin:0}
 .soon{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
 .soon h2{color:var(--ink);margin-bottom:8px}
@@ -322,7 +322,7 @@ function allowed(f,c,pr){
 }
 function allowBlock(f){
  const [ok,no]=allowed(f,st.cat,st.prog);
- return `<section class="ab"><h4>${t(UI.allow)}</h4><div class="chips">${ok.map(x=>`<span>${t(x)}</span>`).join('')}${no.map(x=>`<span class="x">${t(x)}</span>`).join('')}</div></section>`;
+ return `<section class="ab"><h4>${t(UI.allow)}</h4><div class="chips">${ok.map(x=>`<span>${t(x)}</span>`).join('')}${no.map(x=>`<span class="nx">${t(x)}</span>`).join('')}</div></section>`;
 }
 function render(){
  document.documentElement.lang=st.lang;
